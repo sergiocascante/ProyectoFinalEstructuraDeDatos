@@ -70,7 +70,7 @@ public class BancoABC {
        "Solicitar Ticket",
        "Atender Tiquetes",
        "Estado de Cajas",
-       "Salir1"};
+       "Salir"};
 
        return (String) JOptionPane.showInputDialog(null, "Seleccione una opción", "Sistema de Gestion", 
 JOptionPane.QUESTION_MESSAGE, null, opciones, opciones[0]);
