@@ -15,6 +15,12 @@ public class Config {
         
         Config c = new Config();
 
+        //Para evitar que creashee el software al iniciar si los valores son nulos, voy a crear valores preseleccionados para despues cambiar.
+
+        c.nombreBanco = "Banco ABC";
+        c.numCajasAbiertas = 3;
+        c.tiposCajas = gTiposCajas(3);
+
         //voy a aplicar una mejora de validacion para que los datos no se ingresen vacios o nulos generando un crash.
 
         String nombreBanco = solicitarNombre();
@@ -35,9 +41,10 @@ public class Config {
         String nombre = "No seteado";
         boolean valorValido = false;
 
+
         while (!valorValido){
 
-            validarNombre = JOptionPane.showInternalInputDialog(null, "Ingrese el nombre del banco que desea setear");
+            String validarNombre = JOptionPane.showInputDialog(null, "Ingrese el nombre del banco que desea setear");
 
             if (validarNombre == null){
                 JOptionPane.showMessageDialog(null, "Operación cancelada. No se ha ingresado un nombre.");
@@ -63,7 +70,7 @@ public class Config {
         
         while(!valorValido){
             try{
-                cantidadCajasStr = JOptionPane.showInternalInputDialog(null, "Ingrese el número de cajas a abrir (mínimo 3)");
+                cantidadCajasStr = JOptionPane.showInputDialog(null, "Ingrese el número de cajas a abrir (mínimo 3)");
                 if (cantidadCajasStr == null){
                     return cantidadCajas;
                 }
@@ -79,8 +86,6 @@ public class Config {
             } catch (NumberFormatException  e){
                 JOptionPane.showMessageDialog(null,"El numero es invalido");
             }
-        
-        cantidadCajas = Integer.parseInt(JOptionPane.showInternalInputDialog(null, "Ingrese el nombre del banco que desea setear"));
         }
         
         return cantidadCajas;

@@ -1,0 +1,5 @@
+#Configuracion base del banco
+#Sat Nov 01 09:54:32 CST 2025
+Banco=Pepito
+NumeroCajas=3
+TiposCajas=PRN
