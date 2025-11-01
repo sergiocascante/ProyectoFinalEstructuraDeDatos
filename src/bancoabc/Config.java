@@ -32,13 +32,27 @@ public class Config {
     }
     
     public String solicitarNombre(){
-        String nombre;
-        
-        nombre = JOptionPane.showInternalInputDialog(null, "Ingrese el nombre del banco que desea setear");
+        String nombre = "No seteado";
+        boolean valorValido = false;
+
+        while (!valorValido){
+
+            validarNombre = JOptionPane.showInternalInputDialog(null, "Ingrese el nombre del banco que desea setear");
+
+            if (validarNombre == null){
+                JOptionPane.showMessageDialog(null, "Operación cancelada. No se ha ingresado un nombre.");
+                return nombre;
+            }
+
+            if (validarNombre.trim().isEmpty() || validarNombre.trim().isBlank()){
+                JOptionPane.showMessageDialog(null, "No se ha ingresado un valor, por favor ingrese el nombre que desea");
+                return nombre;
+            } else {
+                valorValido = true;
+                nombre = validarNombre.trim();
+            }
             
-        if (nombre.isEmpty() || nombre.isBlank()){
-            JOptionPane.showMessageDialog(null, "No se ha ingresado un valor, por favor ingrese el nombre que desea");}
-        
+        }
         return nombre;
     }
     

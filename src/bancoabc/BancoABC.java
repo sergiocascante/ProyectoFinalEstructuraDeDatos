@@ -27,10 +27,10 @@ public class BancoABC {
                             SolicitudTicket(sistema);
                             break;
                         case "Atender Tiquetes":
-                            AtenderTiquetes(sistema);
+                            //AtenderTiquetes(sistema);
                             break;
                         case "Estado de Cajas":
-                            mostrarEstadoCajas(sistema);
+                            //mostrarEstadoCajas(sistema);
                             break;
                         case "Salir":
                             salir = false;
@@ -41,8 +41,8 @@ public class BancoABC {
                 }
             }
         } catch (Exception e){
-            JOptionPane.showMessageDialog(null,"Error al abrirel sistema","Error",JOptionPane.ERROR_MESSAGE);
-                    
+            e.printStackTrace();
+            JOptionPane.showMessageDialog(null,"Error al abrir el sistema: " + e.getMessage(),"Error",JOptionPane.ERROR_MESSAGE);
         }
             
 
