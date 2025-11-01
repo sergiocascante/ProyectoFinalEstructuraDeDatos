@@ -98,14 +98,14 @@ JOptionPane.QUESTION_MESSAGE, null, opciones, opciones[0]);
        
        //primero voy a solicitar los datos del ticket que ocupo que el usuario me de, hay otros datos que se van asignar posteriormente.
        try{
-           String nombre = JOptionPane.showInternalInputDialog(null, "¿Cuál es su nombre?","Ticket nuevo",JOptionPane.QUESTION_MESSAGE);
+           String nombre = JOptionPane.showInputDialog(null, "¿Cuál es su nombre?","Ticket nuevo",JOptionPane.QUESTION_MESSAGE);
            
            if (nombre == null || nombre.trim().isEmpty()){
                JOptionPane.showMessageDialog(null, "Debe ingresar el nombre, este no puede ser vacío.");
                return;
            }
            
-           String edadtxt = JOptionPane.showInternalInputDialog(null, "¿Cuál es su edad?","Ticket nuevo",JOptionPane.QUESTION_MESSAGE);
+           String edadtxt = JOptionPane.showInputDialog(null, "¿Cuál es su edad?","Ticket nuevo",JOptionPane.QUESTION_MESSAGE);
            
            if (edadtxt == null || edadtxt.trim().isEmpty()){
                JOptionPane.showMessageDialog(null, "La edad no puede estar vacia.");

@@ -3,6 +3,7 @@
 package bancoabc;
 
 import java.io.IOException;
+import javax.swing.JOptionPane;
 
 public class Controlador {
     
@@ -87,7 +88,5 @@ public class Controlador {
     public void setCajasAbiertas(Caja[] cajasAbiertas) {
         this.cajasAbiertas = cajasAbiertas;
     }
-    
-    
     
 }
