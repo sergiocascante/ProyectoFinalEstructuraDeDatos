@@ -12,11 +12,22 @@ public class Config {
     //En este caso solicitandole al usuario final los datos que hacen falta y generando el tipo de caja siempre siendo la 1 la preferencial la 2 la rapida y el resto las normales.
     
     public Config crearInicial(){
-    Config c = new Config();
-    c.nombreBanco = solicitarNombre();
-    c.numCajasAbiertas = solicitarNumCajas();
-    c.tiposCajas = gTiposCajas(c.numCajasAbiertas);
-    return c;
+        
+        Config c = new Config();
+
+        //voy a aplicar una mejora de validacion para que los datos no se ingresen vacios o nulos generando un crash.
+
+        String nombreBanco = solicitarNombre();
+        if (nombreBanco != null){
+            c.nombreBanco = nombreBanco;
+        }
+        int numCajasTest = solicitarNumCajas();
+        if (numCajasTest > 0){
+            c.numCajasAbiertas = numCajasTest;
+            c.tiposCajas = gTiposCajas(c.numCajasAbiertas);
+
+        }
+        return c;
     
     }
     
@@ -32,21 +43,34 @@ public class Config {
     }
     
     public int solicitarNumCajas(){
-        int cantidadCajas;
+        String cantidadCajasStr;
+        int cantidadCajas = 3;
+        boolean valorValido = false;
         
-        try{
-            cantidadCajas = Integer.parseInt(JOptionPane.showInternalInputDialog(null, "Ingrese el nombre del banco que desea setear"));
-            
-            if (cantidadCajas<3){
-                JOptionPane.showMessageDialog(null, "El numero minimo de cajas para abrir son 3");}
-            
-        } catch (NumberFormatException  e){
-            JOptionPane.showMessageDialog(null,"El numero es invalido");
-        }
+        while(!valorValido){
+            try{
+                cantidadCajasStr = JOptionPane.showInternalInputDialog(null, "Ingrese el número de cajas a abrir (mínimo 3)");
+                if (cantidadCajasStr == null){
+                    return cantidadCajas;
+                }
+                int numcantidadCajas = Integer.parseInt(cantidadCajasStr);
+
+                if (numcantidadCajas<3){
+                    JOptionPane.showMessageDialog(null, "El numero minimo de cajas para abrir son 3");
+                } else { 
+                    valorValido = true;
+                    cantidadCajas = numcantidadCajas;
+                }
+                
+            } catch (NumberFormatException  e){
+                JOptionPane.showMessageDialog(null,"El numero es invalido");
+            }
         
         cantidadCajas = Integer.parseInt(JOptionPane.showInternalInputDialog(null, "Ingrese el nombre del banco que desea setear"));
+        }
         
         return cantidadCajas;
+        
     }   
     
     private char[] gTiposCajas(int n){

@@ -63,11 +63,11 @@ public class Caja {
     
     public void cajaEncolar(Tiquete tiqueteID){
         
+        colaCaja.NuevoTicket(tiqueteID);
         if (colaCaja.CantidadEnFila()==0){
             setStatusCaja(true);
             setTicketEnCaja(tiqueteID);  
         }
-        colaCaja.NuevoTicket(tiqueteID);
   
     }
     

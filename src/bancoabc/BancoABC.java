@@ -24,10 +24,13 @@ public class BancoABC {
                 if (opcion != null){
                     switch(opcion){
                         case "Solicitar Ticket":
+                            SolicitudTicket(sistema);
                             break;
                         case "Atender Tiquetes":
+                            AtenderTiquetes(sistema);
                             break;
                         case "Estado de Cajas":
+                            mostrarEstadoCajas(sistema);
                             break;
                         case "Salir":
                             salir = false;
