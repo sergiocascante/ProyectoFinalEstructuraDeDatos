@@ -146,7 +146,7 @@ JOptionPane.QUESTION_MESSAGE, null, tiposTramite, tiposTramite[0]);
             
             char tipoTramite = 'N';
             
-            Tiquete nuevoTiquete = new Tiquete(nombre,"0",edad,tramite,tipoTramite,false);
+            Tiquete nuevoTiquete = new Tiquete(nombre,"0",edad,tramite,tipoTramite,false,null,null);
             sistema.EnlazarTiqueteCaja(nuevoTiquete);
             
             JOptionPane.showMessageDialog(null, "Se ha generado un nuevo ticket exitosamente");
