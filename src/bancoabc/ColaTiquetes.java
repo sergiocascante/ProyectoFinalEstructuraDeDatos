@@ -22,7 +22,7 @@ public class ColaTiquetes {
     }
     
     //Aqui se crea metodologia para desencolar directamente basado en el ticket.
-    public Tiquete AtenderTicket(){
+    public Tiquete DesencolarTicket(){
         Tiquete id = null;
         
         if(!this.esVacia()){

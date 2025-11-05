@@ -26,11 +26,11 @@ public class Caja {
         this.numeroCaja = numeroCaja;
     }
 
-    public boolean isStatusCaja() {
+    public boolean IsCajaOcupada() {
         return statusCaja;
     }
 
-    public void setStatusCaja(boolean statusCaja) {
+    public void SetCajaOcupada(boolean statusCaja) {
         this.statusCaja = statusCaja;
     }
 
@@ -65,22 +65,23 @@ public class Caja {
         
         colaCaja.NuevoTicket(tiqueteID);
         if (colaCaja.CantidadEnFila()==0){
-            setStatusCaja(true);
+            SetCajaOcupada(true);
             setTicketEnCaja(tiqueteID);  
         }
   
     }
     
     public Tiquete atenderCaja(){
-        Tiquete tiqueteAtendido = colaCaja.AtenderTicket();
+        Tiquete TiqueteEnCaja = colaCaja.DesencolarTicket();
         
         if(colaCaja.CantidadEnFila() == 0){
-            setStatusCaja(false);
+            SetCajaOcupada(false);
             setTicketEnCaja(null);
         } else {
-            setTicketEnCaja(tiqueteAtendido);
+            setTicketEnCaja(TiqueteEnCaja);
+            SetCajaOcupada(true);
         }
-        return tiqueteAtendido;
+        return TiqueteEnCaja;
         
     }
     

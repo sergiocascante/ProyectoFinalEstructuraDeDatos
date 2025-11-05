@@ -27,7 +27,7 @@ public class BancoABC {
                             SolicitudTicket(sistema);
                             break;
                         case "Atender Tiquetes":
-                            //AtenderTiquetes(sistema);
+                            AtenderTiquete(sistema);
                             break;
                         case "Estado de Cajas":
                             //mostrarEstadoCajas(sistema);
@@ -155,7 +155,46 @@ JOptionPane.QUESTION_MESSAGE, null, tiposTramite, tiposTramite[0]);
                JOptionPane.showMessageDialog(null, "Se ha dado un error al generar el ticket.");
                return;           
        }
+             
+   }
+
+   public static void AtenderTiquete(Controlador sistema){
+
+        // para evitar que se desconfigure el sistema pongo el y el try catch de una vez.
+        try{
+            //creo las cajas y las traigo del sistema para ver cuales son las que se han abierto, las guardo en el array temporal
+            Caja[] cajasAtender = sistema.getCajasAbiertas();
+            String[] cajasopciones = new String[cajasAtender.length];
+
+            //defino la numeracion de las cajas para saber que numero de caja son y cuales son las que estan atendiendo.
+            for (int i = 0; i < cajasAtender.length; i++){
+                cajasopciones[i] = "Caja " + cajasAtender[i].getNumeroCaja() + " - " + tipoCajaNombre(cajasAtender[i].getTipoCaja());
+            }
+            //selecciono la caja dependiendo de cual es la quiero atender.
+            String seleccionCaja = (String) JOptionPane.showInputDialog(null, "Selecciones la caja que se debe atender","Atender ticket",
+            JOptionPane.QUESTION_MESSAGE,null,cajasopciones,cajasopciones[0]);
+
+            if (seleccionCaja == null){
+                JOptionPane.showMessageDialog(null, "No se seleccionó ninguna caja.");
+                return;
+            }
+            //al seleccionar la caja si esa caja esta dentor del split, atiendo el tiquete en cola y traigo el siguiente.
+            if (seleccionCaja != null){
+                int numCajaSel = Integer.parseInt(seleccionCaja.split(" ")[1]);
+                for (Caja c : cajasAtender){
+                    if (c.getNumeroCaja() == numCajaSel){
+                        Tiquete atendido = c.atenderCaja();
+                        if(atendido !=null){
+                            JOptionPane.showMessageDialog(null, "Se ha atendido el ticket de: ");  //despues voy a meter el nombre del cliente o generarl el numero de ticket
+                        } else {
+                            JOptionPane.showMessageDialog(null, "No hay tickets en la caja seleccionada.");
+                        }
+                    }
+                }
+            }
        
-       
+        } catch (Exception e){
+            JOptionPane.showMessageDialog(null, "Se ha dado un error al atender el ticket.");
+        }
    }
 }
