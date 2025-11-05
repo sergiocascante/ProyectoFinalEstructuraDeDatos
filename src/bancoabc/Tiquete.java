@@ -1,4 +1,5 @@
 package bancoabc;
+import java.time.LocalDateTime;
 
 public class Tiquete {
 
@@ -9,16 +10,20 @@ public class Tiquete {
     private String tramite;
     private char tipo;
     private boolean status;
+    private LocalDateTime horaLlegada;
+    private LocalDateTime horaAtendido;
 
     //constructor regular.
-    
-    public Tiquete(String nombre, String id, int edad, String tramite, char tipo, boolean status) {
+
+    public Tiquete(String nombre, String id, int edad, String tramite, char tipo, boolean status, LocalDateTime horaAtendido, LocalDateTime horaLlegada) {
         this.nombre = nombre;
         this.id = id;
         this.edad = edad;
         this.tramite = tramite;
         this.tipo = tipo;
         this.status = status;
+        this.horaLlegada = LocalDateTime.now();
+        this.horaAtendido = null;
     }
 
     //getter y setter
@@ -69,6 +74,18 @@ public class Tiquete {
 
     public void setStatus(boolean status) {
         this.status = status;
+    }
+    public LocalDateTime getHoraLlegada() {
+        return horaLlegada;
+    }
+    public void setHoraLlegada(LocalDateTime horaLlegada) {
+        this.horaLlegada = horaLlegada;
+    }
+    public LocalDateTime getHoraAtendido() {
+        return horaAtendido;
+    }
+    public void setHoraAtendido(LocalDateTime horaAtendido) {
+        this.horaAtendido = horaAtendido;
     }
     
     

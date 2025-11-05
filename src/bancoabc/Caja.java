@@ -74,14 +74,19 @@ public class Caja {
     public Tiquete atenderCaja(){
         Tiquete TiqueteEnCaja = colaCaja.DesencolarTicket();
         
-        if(colaCaja.CantidadEnFila() == 0){
-            SetCajaOcupada(false);
-            setTicketEnCaja(null);
-        } else {
-            setTicketEnCaja(TiqueteEnCaja);
-            SetCajaOcupada(true);
+        if(TiqueteEnCaja!=null){
+            TiqueteEnCaja.setHoraAtendido(java.time.LocalDateTime.now());
+
+            if(colaCaja.CantidadEnFila() == 0){
+                SetCajaOcupada(false);
+                setTicketEnCaja(null);
+            } else {
+                setTicketEnCaja(TiqueteEnCaja);
+                SetCajaOcupada(true);
+            }
         }
         return TiqueteEnCaja;
+
         
     }
     
