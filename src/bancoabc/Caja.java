@@ -1,94 +1,55 @@
 package bancoabc;
 
 public class Caja {
-    
-    
-    //voy a crear la clase caja con el fin que se inicialice las colas una vez iniciada la caja, eso se hara desde el config.
+
+    // Yo defino una caja con su número, estado, tipo y su propia cola de tiquetes.
     private int numeroCaja;
     private boolean statusCaja = false;
     private Tiquete ticketEnCaja;
-    private char TipoCaja;
+    private char TipoCaja; // P, R, N
     private ColaTiquetes colaCaja = new ColaTiquetes();
-    
-    // establecimiento del constructor
 
-    public Caja(int numeroCaja) {
-        this.numeroCaja = numeroCaja;
-    }
-    
-    // getters y setters
+    public Caja(int numeroCaja) { this.numeroCaja = numeroCaja; }
 
-    public int getNumeroCaja() {
-        return numeroCaja;
-    }
+    public int getNumeroCaja() { return numeroCaja; }
+    public void setNumeroCaja(int numeroCaja) { this.numeroCaja = numeroCaja; }
 
-    public void setNumeroCaja(int numeroCaja) {
-        this.numeroCaja = numeroCaja;
-    }
+    public boolean IsCajaOcupada() { return statusCaja; }
+    public void SetCajaOcupada(boolean statusCaja) { this.statusCaja = statusCaja; }
 
-    public boolean IsCajaOcupada() {
-        return statusCaja;
-    }
+    public ColaTiquetes getColaCaja() { return colaCaja; }
+    public void setColaCaja(ColaTiquetes colaCaja) { this.colaCaja = colaCaja; }
 
-    public void SetCajaOcupada(boolean statusCaja) {
-        this.statusCaja = statusCaja;
-    }
+    public Tiquete getTicketEnCaja() { return ticketEnCaja; }
+    public void setTicketEnCaja(Tiquete ticketEnCaja) { this.ticketEnCaja = ticketEnCaja; }
 
-    public ColaTiquetes getColaCaja() {
-        return colaCaja;
-    }
+    public char getTipoCaja() { return TipoCaja; }
+    public void setTipoCaja(char TipoCaja) { this.TipoCaja = TipoCaja; }
 
-    public void setColaCaja(ColaTiquetes colaCaja) {
-        this.colaCaja = colaCaja;
-    }
-
-    public Tiquete getTicketEnCaja() {
-        return ticketEnCaja;
-    }
-
-    public void setTicketEnCaja(Tiquete ticketEnCaja) {
-        this.ticketEnCaja = ticketEnCaja;
-    }
-
-    public char getTipoCaja() {
-        return TipoCaja;
-    }
-
-    public void setTipoCaja(char TipoCaja) {
-        this.TipoCaja = TipoCaja;
-    }
-    
-    //ahora buscando que desde la misma caja una vez asignada, se encole o se desencole en la cola asignada al ticket, entonces se crea la metodologia encolar y atendercaja.
-      
-    
+    // Encolar y atender mantienen la lógica de turnos dentro de la caja.
     public void cajaEncolar(Tiquete tiqueteID){
-        
         colaCaja.NuevoTicket(tiqueteID);
-        if (colaCaja.CantidadEnFila()==0){
+        // Si la caja está libre y es el único en la cola, pasa directo
+        if (!IsCajaOcupada() && colaCaja.CantidadEnFila() == 1){
             SetCajaOcupada(true);
-            setTicketEnCaja(tiqueteID);  
+            setTicketEnCaja(tiqueteID);
         }
-  
     }
-    
+
     public Tiquete atenderCaja(){
         Tiquete TiqueteEnCaja = colaCaja.DesencolarTicket();
-        
         if(TiqueteEnCaja!=null){
             TiqueteEnCaja.setHoraAtendido(java.time.LocalDateTime.now());
+            TiqueteEnCaja.setStatus(true);
 
             if(colaCaja.CantidadEnFila() == 0){
                 SetCajaOcupada(false);
                 setTicketEnCaja(null);
             } else {
-                setTicketEnCaja(TiqueteEnCaja);
+                setTicketEnCaja(colaCaja.VerPrimero());
                 SetCajaOcupada(true);
             }
         }
         return TiqueteEnCaja;
-
-        
     }
-    
-    
 }

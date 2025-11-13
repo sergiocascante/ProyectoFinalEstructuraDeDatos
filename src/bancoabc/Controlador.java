@@ -3,28 +3,22 @@
 package bancoabc;
 
 import java.io.IOException;
-import javax.swing.JOptionPane;
 
 public class Controlador {
-    
-    //seteo primeramente el controlador que es como un "consola de sistema" donde se busca inicializar el proces abriendo las cajas, y trayendo la config.
-    
+
+    // Yo uso este controlador como “consola” que orquesta config, apertura de cajas y enrutamiento de tiquetes.
     private Config configInicial;
     private Caja[] cajasAbiertas;
     private GestorArchivosSalvados configGuardada =  new GestorArchivosSalvados();
-    
-    
-    //primeor busco asignar la config al inicio de sistema y abrir las cajas por la cantidad esta es una funcion que esta mas abajo, busca llamar de la config la cantidad y tipos de cajas
-    // para setearlas inicialmente.
-    
+    private ColasStorage storageColas = new ColasStorage(); // Persistencia de colas
+
     public void iniciarSistema() throws IOException{
         this.configInicial = CargarConfig();
-        
         aperturarCajas();
+        // Intento cargar colas si existen (persistencia al reiniciar)
+        storageColas.cargarColas(cajasAbiertas);
     }
-    
-    //este metodo se genero para poder llamar las configs que se han creado.
-    
+
     public Config CargarConfig() throws IOException{
        if(configGuardada.configCreada()){
            return configGuardada.cargar();
@@ -33,11 +27,8 @@ public class Controlador {
            configGuardada.guardar(c);
            return c;
        }
-        
     }
-    
-    //esta misma se creo para poder desde la configuracion inicial crear las cajas dentro del arreglo de cajas.
-    
+
     public void aperturarCajas(){
         int n = configInicial.getNumCajasAbiertas();
         cajasAbiertas = new Caja[n];
@@ -48,45 +39,36 @@ public class Controlador {
             caja.setTipoCaja(tipos[i]);
             cajasAbiertas[i] = caja;
         }
-        
     }
-    
-    
+
     public void EnlazarTiqueteCaja(Tiquete t){
         Caja cajaDestino = SeleccionarFilaCaja(t);
         cajaDestino.cajaEncolar(t);
     }
-    
+
     private Caja SeleccionarFilaCaja(Tiquete t){
         char tipoTicket = Character.toUpperCase((t.getTipo()));
-        Caja menorFila =null;
+        Caja menorFila = null;
         int minAux = Integer.MAX_VALUE;
         for(Caja c : cajasAbiertas) {
             if(c.getTipoCaja()==tipoTicket){
                 int ticketsEnCola = c.getColaCaja().CantidadEnFila();
                 if(ticketsEnCola < minAux){
                     minAux = ticketsEnCola;
-                     menorFila = c;
-                }    
-               } 
+                    menorFila = c;
+                }
+            }
         }
         return menorFila;
     }
 
-    public Config getConfigInicial() {
-        return configInicial;
+    // Persisto colas en disco (llamar al salir)
+    public void guardarEstadoColas() {
+        storageColas.guardarColas(cajasAbiertas);
     }
 
-    public void setConfigInicial(Config configInicial) {
-        this.configInicial = configInicial;
-    }
-
-    public Caja[] getCajasAbiertas() {
-        return cajasAbiertas;
-    }
-
-    public void setCajasAbiertas(Caja[] cajasAbiertas) {
-        this.cajasAbiertas = cajasAbiertas;
-    }
-    
+    public Config getConfigInicial() { return configInicial; }
+    public void setConfigInicial(Config configInicial) { this.configInicial = configInicial; }
+    public Caja[] getCajasAbiertas() { return cajasAbiertas; }
+    public void setCajasAbiertas(Caja[] cajasAbiertas) { this.cajasAbiertas = cajasAbiertas; }
 }

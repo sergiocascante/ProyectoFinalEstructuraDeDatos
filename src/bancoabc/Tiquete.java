@@ -1,20 +1,20 @@
 package bancoabc;
+
 import java.time.LocalDateTime;
 
 public class Tiquete {
 
-    //queda pendiente la asignacion de hora atendido y hora de llegada.
+    // Yo diseño este Tiquete como el modelo del cliente que solicita atención en el banco.
     private String nombre;
     private String id;
     private int edad;
     private String tramite;
-    private char tipo;
-    private boolean status;
+    private char tipo; // P: Preferencial, R: Rápida (1 trámite), N: Normal (2+ trámites)
+    private boolean status; // true si fue atendido
     private LocalDateTime horaLlegada;
     private LocalDateTime horaAtendido;
 
-    //constructor regular.
-
+    // Constructor regular: decido que la hora de llegada sea la del sistema y la de atención se define al atender.
     public Tiquete(String nombre, String id, int edad, String tramite, char tipo, boolean status, LocalDateTime horaAtendido, LocalDateTime horaLlegada) {
         this.nombre = nombre;
         this.id = id;
@@ -26,8 +26,7 @@ public class Tiquete {
         this.horaAtendido = null;
     }
 
-    //getter y setter
-
+    // Getters y setters (mantengo simple y claro).
     public String getNombre() {
         return nombre;
     }
@@ -75,26 +74,25 @@ public class Tiquete {
     public void setStatus(boolean status) {
         this.status = status;
     }
+
     public LocalDateTime getHoraLlegada() {
         return horaLlegada;
     }
+
     public void setHoraLlegada(LocalDateTime horaLlegada) {
         this.horaLlegada = horaLlegada;
     }
+
     public LocalDateTime getHoraAtendido() {
         return horaAtendido;
     }
+
     public void setHoraAtendido(LocalDateTime horaAtendido) {
         this.horaAtendido = horaAtendido;
     }
-    
-    
 
     @Override
     public String toString() {
         return "Tiquete{" + "nombre=" + nombre + ", id=" + id + ", edad=" + edad + ", tramite=" + tramite + ", tipo=" + tipo + '}';
     }
-    
-    
 }
-

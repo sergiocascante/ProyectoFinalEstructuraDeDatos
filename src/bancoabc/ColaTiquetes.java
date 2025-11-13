@@ -1,15 +1,16 @@
 package bancoabc;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class ColaTiquetes {
 
     private Nodo prim, ult;
     private int tamanoCola;
 
-    private boolean esVacia() {
-        return prim == null;
-    }
-    
-    // Aqui se genera un nuevo ticket en cola que ingresa dentro de la prioridad o se encola.
+    private boolean esVacia() { return prim == null; }
+
+    // Encola un nuevo tiquete al final de la cola.
     public void NuevoTicket(Tiquete nuevoTiquete) {
         Nodo n = new Nodo(nuevoTiquete);
         if (esVacia()) {
@@ -20,38 +21,53 @@ public class ColaTiquetes {
         }
         tamanoCola++;
     }
-    
-    //Aqui se crea metodologia para desencolar directamente basado en el ticket.
+
+    // Desencola el primer tiquete (FIFO).
     public Tiquete DesencolarTicket(){
         Tiquete id = null;
-        
         if(!this.esVacia()){
             id = prim.getDatoTiquete();
-            
             if (prim == ult){
                 prim=ult=null;
             } else {
               prim = prim.getSiguiente();
             }
-        tamanoCola--;  
+            tamanoCola--;
         }
         return id;
-        
     }
-    
-    //Aqui se genera metodologia para ver cual ticket encabeza la lista que sera utilizada en el futuro.
+
+    // Consulta no destructiva del primer elemento.
     public Tiquete VerPrimero(){
         Tiquete id = null;
-        
         if(!this.esVacia()){
             id = prim.getDatoTiquete();
         }
         return id;
     }
-    
-    //aqui generamos una devolucion del tamano de la cola que servira como herramientas para la asignacion de colas en el gestor en el futuro.
-    public int CantidadEnFila(){
-        return tamanoCola;
+
+    public int CantidadEnFila(){ return tamanoCola; }
+
+    // Agrego utilidades para persistencia sin romper tu lógica original.
+
+    // Exporto la cola a una lista (no destruye la cola).
+    public List<Tiquete> toList() {
+        List<Tiquete> list = new ArrayList<>();
+        Nodo aux = prim;
+        while (aux != null) {
+            list.add(aux.getDatoTiquete());
+            aux = aux.getSiguiente();
+        }
+        return list;
     }
-    
+
+    // Relleno la cola desde una lista (vacía primero para evitar inconsistencias).
+    public void loadFromList(List<Tiquete> tickets) {
+        prim = ult = null;
+        tamanoCola = 0;
+        if (tickets == null) return;
+        for (Tiquete t : tickets) {
+            NuevoTicket(t);
+        }
+    }
 }
