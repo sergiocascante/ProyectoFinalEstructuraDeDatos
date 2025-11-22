@@ -1,59 +1,67 @@
-// Esta clase la creamos para que controle todo el proceso inicial del proyecto, que inicie las clases y las verifique 
-//y genere todo los datos previos que tienen que darse para poder funcionar correctamente.
+
 package bancoabc;
 
 import java.io.IOException;
 
 public class Controlador {
 
-    // Yo uso este controlador como “consola” que orquesta config, apertura de cajas y enrutamiento de tiquetes.
     private Config configInicial;
     private Caja[] cajasAbiertas;
-    private GestorArchivosSalvados configGuardada =  new GestorArchivosSalvados();
-    private ColasStorage storageColas = new ColasStorage(); // Persistencia de colas
+    private GestorArchivosSalvados configGuardada = new GestorArchivosSalvados();
+    private ColasStorage storageColas = new ColasStorage();
 
-    public void iniciarSistema() throws IOException{
+    public void iniciarSistema() throws IOException {
         this.configInicial = CargarConfig();
         aperturarCajas();
-        // Intento cargar colas si existen (persistencia al reiniciar)
+
         storageColas.cargarColas(cajasAbiertas);
     }
 
-    public Config CargarConfig() throws IOException{
-       if(configGuardada.configCreada()){
-           return configGuardada.cargar();
-       } else {
-           Config c = new Config().crearInicial();
-           configGuardada.guardar(c);
-           return c;
-       }
+    public Config CargarConfig() throws IOException {
+        if (configGuardada.configCreada()) {
+            return configGuardada.cargar();
+        } else {
+            Config c = new Config().crearInicial();
+            configGuardada.guardar(c);
+            return c;
+        }
     }
 
-    public void aperturarCajas(){
+    public void aperturarCajas() {
         int n = configInicial.getNumCajasAbiertas();
         cajasAbiertas = new Caja[n];
         char[] tipos = configInicial.getTiposCajas();
-        for(int i = 0;i<n;i++){
-            int numeroCaja = i+1;
+        for (int i = 0; i < n; i++) {
+            int numeroCaja = i + 1;
             Caja caja = new Caja(numeroCaja);
             caja.setTipoCaja(tipos[i]);
             cajasAbiertas[i] = caja;
         }
     }
 
-    public void EnlazarTiqueteCaja(Tiquete t){
+    public void EnlazarTiqueteCaja(Tiquete t) {
         Caja cajaDestino = SeleccionarFilaCaja(t);
-        cajaDestino.cajaEncolar(t);
+        if (cajaDestino != null) {
+            cajaDestino.cajaEncolar(t);
+        }
     }
 
-    private Caja SeleccionarFilaCaja(Tiquete t){
+    private Caja SeleccionarFilaCaja(Tiquete t) {
         char tipoTicket = Character.toUpperCase((t.getTipo()));
         Caja menorFila = null;
         int minAux = Integer.MAX_VALUE;
-        for(Caja c : cajasAbiertas) {
-            if(c.getTipoCaja()==tipoTicket){
+
+        for (Caja c : cajasAbiertas) {
+
+            if (tipoTicket == 'P' || tipoTicket == 'R') {
+                if (c.getTipoCaja() == tipoTicket) {
+                    return c;
+                }
+            }
+
+            if (tipoTicket == 'N' && c.getTipoCaja() == 'N') {
                 int ticketsEnCola = c.getColaCaja().CantidadEnFila();
-                if(ticketsEnCola < minAux){
+                if (ticketsEnCola < minAux) {
                     minAux = ticketsEnCola;
                     menorFila = c;
                 }
@@ -62,13 +70,23 @@ public class Controlador {
         return menorFila;
     }
 
-    // Persisto colas en disco (llamar al salir)
     public void guardarEstadoColas() {
         storageColas.guardarColas(cajasAbiertas);
     }
 
-    public Config getConfigInicial() { return configInicial; }
-    public void setConfigInicial(Config configInicial) { this.configInicial = configInicial; }
-    public Caja[] getCajasAbiertas() { return cajasAbiertas; }
-    public void setCajasAbiertas(Caja[] cajasAbiertas) { this.cajasAbiertas = cajasAbiertas; }
+    public Config getConfigInicial() {
+        return configInicial;
+    }
+
+    public void setConfigInicial(Config configInicial) {
+        this.configInicial = configInicial;
+    }
+
+    public Caja[] getCajasAbiertas() {
+        return cajasAbiertas;
+    }
+
+    public void setCajasAbiertas(Caja[] cajasAbiertas) {
+        this.cajasAbiertas = cajasAbiertas;
+    }
 }

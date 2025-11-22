@@ -4,7 +4,6 @@ import javax.swing.*;
 
 public class Login {
 
-    // Yo defino dos usuarios mínimos requeridos por el enunciado (puedes cambiarlos).
     private final Usuario[] usuarios = {
         new Usuario("admin", "1234", "Administrador"),
         new Usuario("cajero", "abcd", "Cajero General")

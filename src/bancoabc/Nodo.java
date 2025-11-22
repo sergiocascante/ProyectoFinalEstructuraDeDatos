@@ -5,7 +5,6 @@ public class Nodo {
    private Tiquete datoTiquete;
    private Nodo siguiente;
 
-    // Explico que cada nodo encapsula un Tiquete y referencia al siguiente (lista enlazada).
     public Nodo(Tiquete datoTiquite) {
         this.datoTiquete = datoTiquite;
     }

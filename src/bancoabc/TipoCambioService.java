@@ -1,46 +1,64 @@
 package bancoabc;
 
+import org.jsoup.Jsoup;
 import javax.swing.*;
-import java.io.BufferedReader;
-import java.io.InputStreamReader;
-import java.net.HttpURLConnection;
-import java.net.URL;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-// Yo consulto el web service del BCCR de forma muy simple y muestro el resultado.
-// Nota: Requiere conexión a internet; si falla, muestro un mensaje amistoso.
 public class TipoCambioService {
 
-    // Endpoint ejemplificado: puede variar según documento del BCCR (formato XML/JSON).
-    // Aquí uso un placeholder público de prueba para no romper si el BCCR cambia.
-    private static final String TEST_URL = "https://api.exchangerate.host/latest?base=USD&symbols=CRC";
+    // La api del ministerio de hacienda no requiere Token ni registro y la fuente es el banco central
+    private static final String API_HACIENDA = "https://api.hacienda.go.cr/indicadores/tc/dolar";
 
     public void mostrarTipoCambio() {
         try {
-            String resp = httpGet(TEST_URL);
-            // Parse muy simple (no robusto), solo para mostrar algo funcional
-            String marcador = "\"CRC\":";
-            int idx = resp.indexOf(marcador);
-            if (idx != -1) {
-                int start = idx + marcador.length();
-                int end = resp.indexOf("}", start);
-                String valor = resp.substring(start, end).trim();
-                JOptionPane.showMessageDialog(null, "Tipo de cambio USD->CRC (referencia): " + valor, "Tipo de Cambio", JOptionPane.INFORMATION_MESSAGE);
-            } else {
-                JOptionPane.showMessageDialog(null, "No se pudo extraer el tipo de cambio.", "Tipo de Cambio", JOptionPane.WARNING_MESSAGE);
-            }
+            String jsonRespuesta = Jsoup.connect(API_HACIENDA)
+                    .ignoreContentType(true)
+                    .timeout(5000)
+                    .execute()
+                    .body();
+
+            double compra = extraerValorJson(jsonRespuesta, "compra");
+            double venta = extraerValorJson(jsonRespuesta, "venta");
+
+            LocalDate hoy = LocalDate.now();
+            DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+            String fechaFormateada = hoy.format(formato);
+
+            String mensaje = String.format(
+                    " %s\nTipo de cambio\nColones por EUA dólar\n\n"
+                    + "Compra: ₡ %.2f\n"
+                    + "Venta:   ₡ %.2f",
+                    fechaFormateada, compra, venta
+            );
+
+            JOptionPane.showMessageDialog(null, mensaje, "Tipo de Cambio Costa Rica", JOptionPane.INFORMATION_MESSAGE);
+
         } catch (Exception e) {
-            JOptionPane.showMessageDialog(null, "No fue posible consultar el tipo de cambio. Verifique su conexión.", "Tipo de Cambio", JOptionPane.WARNING_MESSAGE);
+            e.printStackTrace();
+            JOptionPane.showMessageDialog(null,
+                    "Error al obtener datos: " + e.getMessage(),
+                    "Error", JOptionPane.ERROR_MESSAGE);
         }
     }
 
-    private String httpGet(String urlStr) throws Exception {
-        URL url = new URL(urlStr);
-        HttpURLConnection con = (HttpURLConnection) url.openConnection();
-        con.setRequestMethod("GET");
-        StringBuilder sb = new StringBuilder();
-        try (BufferedReader br = new BufferedReader(new InputStreamReader(con.getInputStream()))) {
-            String line; while ((line = br.readLine()) != null) { sb.append(line); }
+    private double extraerValorJson(String json, String tipo) {
+        Pattern pattern = Pattern.compile(
+                "\"" + tipo + "\".*?\"valor\":\\s*([0-9.]+)",
+                Pattern.CASE_INSENSITIVE | Pattern.DOTALL
+        );
+
+        Matcher matcher = pattern.matcher(json);
+
+        if (matcher.find()) {
+            return Double.parseDouble(matcher.group(1));
         }
-        return sb.toString();
+        return 0.00;
+    }
+
+    public static void main(String[] args) {
+        new TipoCambioService().mostrarTipoCambio();
     }
 }

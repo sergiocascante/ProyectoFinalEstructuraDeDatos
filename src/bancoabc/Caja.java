@@ -2,47 +2,75 @@ package bancoabc;
 
 public class Caja {
 
-    // Yo defino una caja con su número, estado, tipo y su propia cola de tiquetes.
     private int numeroCaja;
     private boolean statusCaja = false;
     private Tiquete ticketEnCaja;
     private char TipoCaja; // P, R, N
     private ColaTiquetes colaCaja = new ColaTiquetes();
 
-    public Caja(int numeroCaja) { this.numeroCaja = numeroCaja; }
+    public Caja(int numeroCaja) {
+        this.numeroCaja = numeroCaja;
+    }
 
-    public int getNumeroCaja() { return numeroCaja; }
-    public void setNumeroCaja(int numeroCaja) { this.numeroCaja = numeroCaja; }
+    public int getNumeroCaja() {
+        return numeroCaja;
+    }
 
-    public boolean IsCajaOcupada() { return statusCaja; }
-    public void SetCajaOcupada(boolean statusCaja) { this.statusCaja = statusCaja; }
+    public void setNumeroCaja(int numeroCaja) {
+        this.numeroCaja = numeroCaja;
+    }
 
-    public ColaTiquetes getColaCaja() { return colaCaja; }
-    public void setColaCaja(ColaTiquetes colaCaja) { this.colaCaja = colaCaja; }
+    public boolean IsCajaOcupada() {
+        return statusCaja;
+    }
 
-    public Tiquete getTicketEnCaja() { return ticketEnCaja; }
-    public void setTicketEnCaja(Tiquete ticketEnCaja) { this.ticketEnCaja = ticketEnCaja; }
+    public void SetCajaOcupada(boolean statusCaja) {
+        this.statusCaja = statusCaja;
+    }
 
-    public char getTipoCaja() { return TipoCaja; }
-    public void setTipoCaja(char TipoCaja) { this.TipoCaja = TipoCaja; }
+    public ColaTiquetes getColaCaja() {
+        return colaCaja;
+    }
 
-    // Encolar y atender mantienen la lógica de turnos dentro de la caja.
-    public void cajaEncolar(Tiquete tiqueteID){
+    public void setColaCaja(ColaTiquetes colaCaja) {
+        this.colaCaja = colaCaja;
+    }
+
+    public Tiquete getTicketEnCaja() {
+        return ticketEnCaja;
+    }
+
+    public void setTicketEnCaja(Tiquete ticketEnCaja) {
+        this.ticketEnCaja = ticketEnCaja;
+    }
+
+    public char getTipoCaja() {
+        return TipoCaja;
+    }
+
+    public void setTipoCaja(char TipoCaja) {
+        this.TipoCaja = TipoCaja;
+    }
+
+    public void cajaEncolar(Tiquete tiqueteID) {
         colaCaja.NuevoTicket(tiqueteID);
-        // Si la caja está libre y es el único en la cola, pasa directo
-        if (!IsCajaOcupada() && colaCaja.CantidadEnFila() == 1){
+
+        if (!IsCajaOcupada() && colaCaja.CantidadEnFila() == 1) {
             SetCajaOcupada(true);
             setTicketEnCaja(tiqueteID);
         }
     }
 
-    public Tiquete atenderCaja(){
+    public Tiquete atenderCaja() {
         Tiquete TiqueteEnCaja = colaCaja.DesencolarTicket();
-        if(TiqueteEnCaja!=null){
+        if (TiqueteEnCaja != null) {
             TiqueteEnCaja.setHoraAtendido(java.time.LocalDateTime.now());
             TiqueteEnCaja.setStatus(true);
 
-            if(colaCaja.CantidadEnFila() == 0){
+            ReporteService reportes = new ReporteService();
+            reportes.guardarAtencion(this.getNumeroCaja(), TiqueteEnCaja);
+
+            if (colaCaja.CantidadEnFila() == 0) {
                 SetCajaOcupada(false);
                 setTicketEnCaja(null);
             } else {

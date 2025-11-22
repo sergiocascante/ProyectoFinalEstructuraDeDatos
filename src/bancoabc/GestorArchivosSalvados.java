@@ -5,7 +5,6 @@ import java.util.Properties;
 
 public class GestorArchivosSalvados {
 
-    // Yo uso Properties porque me da una persistencia sencilla en formato .txt clave=valor.
     public String FILE_NAME = "prod.txt";
 
     public boolean configCreada(){ return new File(FILE_NAME).exists(); }

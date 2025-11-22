@@ -4,7 +4,6 @@ import java.time.LocalDateTime;
 
 public class Tiquete {
 
-    // Yo diseño este Tiquete como el modelo del cliente que solicita atención en el banco.
     private String nombre;
     private String id;
     private int edad;
@@ -14,7 +13,6 @@ public class Tiquete {
     private LocalDateTime horaLlegada;
     private LocalDateTime horaAtendido;
 
-    // Constructor regular: decido que la hora de llegada sea la del sistema y la de atención se define al atender.
     public Tiquete(String nombre, String id, int edad, String tramite, char tipo, boolean status, LocalDateTime horaAtendido, LocalDateTime horaLlegada) {
         this.nombre = nombre;
         this.id = id;
@@ -22,11 +20,10 @@ public class Tiquete {
         this.tramite = tramite;
         this.tipo = tipo;
         this.status = status;
-        this.horaLlegada = LocalDateTime.now();
-        this.horaAtendido = null;
+        this.horaLlegada = (horaLlegada == null? LocalDateTime.now(): horaLlegada);
+        this.horaAtendido = horaAtendido;
     }
 
-    // Getters y setters (mantengo simple y claro).
     public String getNombre() {
         return nombre;
     }
