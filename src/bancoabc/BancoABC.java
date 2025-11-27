@@ -19,6 +19,16 @@ public class BancoABC {
             Controlador sistema = new Controlador();
             sistema.iniciarSistema();
 
+            // Agregar shutdown hook para guardar siempre al cerrar -- Esto lo busque por ni idea que existia, se usa para cerrar seguro.
+            
+            Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+                try {
+                    sistema.cerrarSistema();
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            }));
+
             mostrarEstadoInicial(sistema);
 
             boolean salir = true;

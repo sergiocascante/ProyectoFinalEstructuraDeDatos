@@ -25,7 +25,10 @@ public class Controlador {
 
 
     public void cargarColasGuardadas() throws IOException {
-        configGuardada.cargarColas(cajasAbiertas); // El metodo ya lo scriptee en el gestor, solo lo llamo
+        //voy anadir antes de cargar el if exist que ya cree en el gestor.
+        if (configGuardada.colasCreadas()) {
+            configGuardada.cargarColas(cajasAbiertas); // El metodo ya lo scriptee en el gestor, solo lo llamo
+        }
     }
 
     public Config CargarConfig() throws IOException {

@@ -1,4 +1,3 @@
-
 package bancoabc;
 import java.io.*;
 import java.util.Properties;
@@ -16,6 +15,13 @@ public class GestorArchivosSalvados {
         // no en el config una nueva configuracion.
         //IMPORTANTE> ACTUALIZAR PRUEBA - QUEDO COMO PEPITO.
         return new File(FILE_NAME_CONFIG).exists(); 
+    }
+
+    //voy a una verificacion de si el archivo existe en colasguardadas.
+
+    public boolean colasCreadas(){
+        
+        return new File(FILE_NAME_COLAS).exists();
     }
 
     public void guardar(Config c) throws IOException{
@@ -117,8 +123,19 @@ public class GestorArchivosSalvados {
                     int tiqueteEdad = Integer.parseInt(infoTiquete[2]);
                     String tiqueteTramite = infoTiquete[3];
                     char tiqueteTipo = infoTiquete[4].charAt(0);
-                    LocalDateTime tiqueteHoraLlegada = LocalDateTime.parse(infoTiquete[5]);
-                    LocalDateTime tiqueteHoraAtendido = LocalDateTime.parse(infoTiquete[6]);
+                    
+                    //Agregue esta verificacion por que el codigo estaba generando errores de parseo, asi ya no los geenra.
+                    LocalDateTime tiqueteHoraLlegada = null;
+                    LocalDateTime tiqueteHoraAtendido = null;
+                    
+                    if (infoTiquete[5] != null && !infoTiquete[5].equals("null") && !infoTiquete[5].trim().isEmpty()) {
+                        tiqueteHoraLlegada = LocalDateTime.parse(infoTiquete[5]);
+                    }
+                    
+                    if (infoTiquete[6] != null && !infoTiquete[6].equals("null") && !infoTiquete[6].trim().isEmpty()) {
+                        tiqueteHoraAtendido = LocalDateTime.parse(infoTiquete[6]);
+                    }
+                    
                     Tiquete t = new Tiquete(tiqueteNombre, tiqueteId, tiqueteEdad, tiqueteTramite, tiqueteTipo, false, tiqueteHoraAtendido, tiqueteHoraLlegada);
                     c.getColaCaja().NuevoTicket(t);
                 }
