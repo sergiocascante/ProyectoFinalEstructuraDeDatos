@@ -87,40 +87,42 @@ public class GestorArchivosSalvados {
         //Igual que hicimos en config, con la property que guardamos toca volver a cargarla.
         //Y utilizar los separadores que definimos para volver a crear los tiquetes.
         
-        //Este fileinputstream no deberia llevar un try catch tambien?????
-        FileInputStream fis = new FileInputStream(FILE_NAME_COLAS);
-        Properties p = new Properties();
-        p.load(fis);
+        //Este fileinputstream no deberia llevar un try catch tambien????? -- Corregido -Isaac
 
-        for (Caja c : cajas){
-            String colasGuardadas = p.getProperty("Caja" + c.getNumeroCaja());
+        try(FileInputStream fis = new FileInputStream(FILE_NAME_COLAS)){
+            Properties p = new Properties();
+            p.load(fis);
 
-            if(colasGuardadas == null  || colasGuardadas.isEmpty()){
-            
-                continue; //La cola no tiene nada entonces no se le carga nada -
-                //esta prevision la creamos en caso de que se cambie la config y se abran
-                //mas cajas que las que habian guardas, eso haria que se tuviera que cambiar la config
+            for (Caja c : cajas){
+                String colasGuardadas = p.getProperty("Caja" + c.getNumeroCaja());
+
+                if(colasGuardadas == null  || colasGuardadas.isEmpty()){
                 
-            }
-
-            String[] tiqueteStr = colasGuardadas.split(";");
-            for(String ts : tiqueteStr){
-                if(ts.isEmpty() || ts.isBlank()) continue;
-                String[] infoTiquete = ts.split(",");
-                if(infoTiquete.length < 7){
-                    //Tiene que haber minimo 7 partes en el arreglo.
-                    continue;
+                    continue; //La cola no tiene nada entonces no se le carga nada -
+                    //esta prevision la creamos en caso de que se cambie la config y se abran
+                    //mas cajas que las que habian guardas, eso haria que se tuviera que cambiar la config
+                    
                 }
-                String tiqueteNombre = infoTiquete[0];
-                String tiqueteId = infoTiquete[1];
-                int tiqueteEdad = Integer.parseInt(infoTiquete[2]);
-                String tiqueteTramite = infoTiquete[3];
-                char tiqueteTipo = infoTiquete[4].charAt(0);
-                LocalDateTime tiqueteHoraLlegada = LocalDateTime.parse(infoTiquete[5]);
-                LocalDateTime tiqueteHoraAtendido = LocalDateTime.parse(infoTiquete[6]);
-                Tiquete t = new Tiquete(tiqueteNombre, tiqueteId, tiqueteEdad, tiqueteTramite, tiqueteTipo, false, tiqueteHoraAtendido, tiqueteHoraLlegada);
-                c.getColaCaja().NuevoTicket(t);
-            }
+
+                String[] tiqueteStr = colasGuardadas.split(";");
+                for(String ts : tiqueteStr){
+                    if(ts.isEmpty() || ts.isBlank()) continue;
+                    String[] infoTiquete = ts.split(",");
+                    if(infoTiquete.length < 7){
+                        //Tiene que haber minimo 7 partes en el arreglo.
+                        continue;
+                    }
+                    String tiqueteNombre = infoTiquete[0];
+                    String tiqueteId = infoTiquete[1];
+                    int tiqueteEdad = Integer.parseInt(infoTiquete[2]);
+                    String tiqueteTramite = infoTiquete[3];
+                    char tiqueteTipo = infoTiquete[4].charAt(0);
+                    LocalDateTime tiqueteHoraLlegada = LocalDateTime.parse(infoTiquete[5]);
+                    LocalDateTime tiqueteHoraAtendido = LocalDateTime.parse(infoTiquete[6]);
+                    Tiquete t = new Tiquete(tiqueteNombre, tiqueteId, tiqueteEdad, tiqueteTramite, tiqueteTipo, false, tiqueteHoraAtendido, tiqueteHoraLlegada);
+                    c.getColaCaja().NuevoTicket(t);
+                }
+            }           
         }
     }    
         

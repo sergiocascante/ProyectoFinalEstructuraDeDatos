@@ -5,7 +5,6 @@ import javax.swing.JOptionPane;
 public class BancoABC {
 
     private static ReporteService reporteos = new ReporteService();
-    private static GrafoComplementos grafic = new GrafoComplementos();
     private static TipoCambioService tipoCambioSrv = new TipoCambioService();
 
     public static void main(String[] args) {
@@ -226,12 +225,8 @@ public class BancoABC {
 
                         reporteos.guardarAtencion(c.getNumeroCaja(), atendido);
 
-                        String sugerencia = grafic.sugerencia(atendido.getTramite());
                         StringBuilder msg = new StringBuilder();
                         msg.append("Se ha atendido el ticket de: ").append(atendido.getNombre());
-                        if (sugerencia != null && sugerencia.length() > 0) {
-                            msg.append("\n\nRecuerde ofrecer: ").append(sugerencia);
-                        }
                         JOptionPane.showMessageDialog(null, msg.toString());
                     } else {
                         JOptionPane.showMessageDialog(null, "No hay tickets en la caja seleccionada.");
@@ -306,7 +301,9 @@ public class BancoABC {
 
     private static void guardarEstadoActual(Controlador sistema) {
         try {
-            sistema.guardarEstadoColas();
+            //Falta implementar sistema de guardado de colas desde el controlador.
+            sistema.cerrarSistema();
+            //implementado. - Isaac
         } catch (Exception e) {
         }
     }
