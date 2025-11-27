@@ -15,6 +15,9 @@ public class ColaTiquetes {
     private Nodo prim, ult;
     private int tamanoCola;
 
+    private boolean esVacia() {
+        return prim == null;
+    }
 
     public void NuevoTicket(Tiquete nuevoTiquete) {
         Nodo n = new Nodo(nuevoTiquete);
