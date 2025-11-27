@@ -40,6 +40,16 @@ public class ColaTiquetes {
         return id;
     }
 
+    
+    //Agregar un nodo adicional de getter y setter para ver primero PERO el nodo,
+    //que lo ocupo para el nuevo gestor de archivos guardados, para poder jalar
+    //y convertir la lista en archivo salvado. y tambien un verprimeroticket para
+    //jalar la info del reporte, hay que guardar ambos.
+
+    public Nodo verPrimerNodo(){
+        return prim;
+    }
+
     public Tiquete VerPrimero() {
         return esVacia() ? null : prim.datoTiquete;
     }

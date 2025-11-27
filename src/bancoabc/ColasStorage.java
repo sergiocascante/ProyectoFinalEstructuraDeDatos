@@ -90,6 +90,10 @@ public class ColasStorage {
         return (s == null || s.equals("null")) ? null : LocalDateTime.parse(s);
     }
 
+    //Agregar un nodo adicional de getter y setter para ver primero PERO el nodo,
+    //que lo ocupo para el nuevo gestor de archivos guardados, para poder jalar
+    //y convertir la lista en archivo salvado.
+
     private Nodo obtenerPrimerNodo(Caja c) {
         try {
             java.lang.reflect.Field f = c.getColaCaja().getClass().getDeclaredField("prim");

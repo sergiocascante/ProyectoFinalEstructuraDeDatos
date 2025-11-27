@@ -5,22 +5,30 @@ import java.util.Properties;
 
 public class GestorArchivosSalvados {
 
-    public String FILE_NAME = "prod.txt";
+    //Ahora que ocupo implementar una segunda salvada de files para la parte de colas, tenog que cambiasr las variables
+    //definidas dentro de FILE NAME para que sean propias de cada clase.
+    public String FILE_NAME_CONFIG = "prod.txt";
+    public String FILE_NAME_COLAS = "Colas.txt";
 
-    public boolean configCreada(){ return new File(FILE_NAME).exists(); }
+    public boolean configCreada(){ 
+        //La verificacion de existencia es para definir de si se debe crear o 
+        // no en el config una nueva configuracion.
+        //IMPORTANTE> ACTUALIZAR PRUEBA - QUEDO COMO PEPITO.
+        return new File(FILE_NAME_CONFIG).exists(); 
+    }
 
     public void guardar(Config c) throws IOException{
         Properties p = new Properties();
         p.setProperty("Banco", c.getNombreBanco());
         p.setProperty("NumeroCajas", String.valueOf(c.getNumCajasAbiertas()));
         p.setProperty("TiposCajas", new String(c.getTiposCajas()));
-        try(FileOutputStream fos = new FileOutputStream(FILE_NAME)){
+        try(FileOutputStream fos = new FileOutputStream(FILE_NAME_CONFIG)){
             p.store(fos, "Configuracion base del banco");
         }
     }
 
     public Config cargar() throws IOException{
-        FileInputStream fis = new FileInputStream(FILE_NAME);
+        FileInputStream fis = new FileInputStream(FILE_NAME_CONFIG);
         Properties p = new Properties();
         p.load(fis);
         Config c  = new Config();
@@ -30,4 +38,55 @@ public class GestorArchivosSalvados {
         c.setTiposCajas(stringCajas.toCharArray());
         return c;
     }
+
+    //Adicional - Salvo las colas para poder mantener la persistencia del sistema
+    
+    public void guardarColas(Caja[] cajas) {
+        
+        Properties p = new Properties();
+
+        for(Caja c : cajas){
+            
+            //Como puedo ver el primer nodo si el codigo guarda directamente 
+            // la referencia a verprimero, no nodo? necesito ir uno por uno 
+            // recorriendo el arreglo.
+            Nodo aux = c.getColaCaja().verPrimerNodo();
+
+            StringBuilder tiquetePorGuardar = new StringBuilder();
+
+            //La idea seria que el tiquete se agrupe dentro de una misma linea, por eso es mejor hacerlo con string builder o cargarlo manual
+            //con r = "" + tiquete1 + "," + tiquete2 + "," + tiquete3 + ";" 
+            //separo datos del tiquete en , y datos entrew tiquetes con ;
+            while(aux !=null){
+                Tiquete t = aux.getDatoTiquete();
+                tiquetePorGuardar.append(t.getNombre()).append(",")
+                                 .append(t.getId()).append(",")
+                                 .append(t.getEdad()).append(",")
+                                 .append(t.getTramite()).append(",")
+                                 .append(t.getTipo()).append(",")
+                                 .append(t.getHoraLlegada()).append(",")
+                                 .append(t.getHoraAtendido()).append(";");
+
+                aux = aux.getSiguiente();
+            }
+            p.setProperty("Caja" + c.getNumeroCaja(), tiquetePorGuardar.toString());
+        }
+
+        try(FileOutputStream fos = new FileOutputStream(FILE_NAME_COLAS)){
+            p.store(fos, "Colas guardadas del banco");
+        } 
+    }
+
+    //Adicional (No se ha implentado los llamados al metodo para esto) - Cargar las colas
+    //Igualmente el sistema debe poder cargar las colas que estaban anteriormente
+    //al cierre, entonces eso es lo que hace el cargar.
+
+    public void CargarColas(Caja[] cajas) throws IOException{
+    
+        //Igual que hicimos en config, con la property que guardamos toca volver a cargarla.
+        //Y utilizar los separadores que definimos para volver a crear los tiquetes.
+        
+        //Este fileinputstream no deberia llevar un try catch tambien?????
+        FileInputStream fis = new FileInputStream(FILE_NAME_COLAS);
+        
 }
