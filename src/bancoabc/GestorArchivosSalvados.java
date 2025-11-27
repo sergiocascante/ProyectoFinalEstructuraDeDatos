@@ -2,6 +2,7 @@
 package bancoabc;
 import java.io.*;
 import java.util.Properties;
+import java.time.LocalDateTime;
 
 public class GestorArchivosSalvados {
 
@@ -41,7 +42,7 @@ public class GestorArchivosSalvados {
 
     //Adicional - Salvo las colas para poder mantener la persistencia del sistema
     
-    public void guardarColas(Caja[] cajas) {
+    public void guardarColas(Caja[] cajas) throws IOException{
         
         Properties p = new Properties();
 
@@ -81,12 +82,46 @@ public class GestorArchivosSalvados {
     //Igualmente el sistema debe poder cargar las colas que estaban anteriormente
     //al cierre, entonces eso es lo que hace el cargar.
 
-    public void CargarColas(Caja[] cajas) throws IOException{
+    public void cargarColas(Caja[] cajas) throws IOException{
     
         //Igual que hicimos en config, con la property que guardamos toca volver a cargarla.
         //Y utilizar los separadores que definimos para volver a crear los tiquetes.
         
         //Este fileinputstream no deberia llevar un try catch tambien?????
         FileInputStream fis = new FileInputStream(FILE_NAME_COLAS);
+        Properties p = new Properties();
+        p.load(fis);
+
+        for (Caja c : cajas){
+            String colasGuardadas = p.getProperty("Caja" + c.getNumeroCaja());
+
+            if(colasGuardadas == null  || colasGuardadas.isEmpty()){
+            
+                continue; //La cola no tiene nada entonces no se le carga nada -
+                //esta prevision la creamos en caso de que se cambie la config y se abran
+                //mas cajas que las que habian guardas, eso haria que se tuviera que cambiar la config
+                
+            }
+
+            String[] tiqueteStr = colasGuardadas.split(";");
+            for(String ts : tiqueteStr){
+                if(ts.isEmpty() || ts.isBlank()) continue;
+                String[] infoTiquete = ts.split(",");
+                if(infoTiquete.length < 7){
+                    //Tiene que haber minimo 7 partes en el arreglo.
+                    continue;
+                }
+                String tiqueteNombre = infoTiquete[0];
+                String tiqueteId = infoTiquete[1];
+                int tiqueteEdad = Integer.parseInt(infoTiquete[2]);
+                String tiqueteTramite = infoTiquete[3];
+                char tiqueteTipo = infoTiquete[4].charAt(0);
+                LocalDateTime tiqueteHoraLlegada = LocalDateTime.parse(infoTiquete[5]);
+                LocalDateTime tiqueteHoraAtendido = LocalDateTime.parse(infoTiquete[6]);
+                Tiquete t = new Tiquete(tiqueteNombre, tiqueteId, tiqueteEdad, tiqueteTramite, tiqueteTipo, false, tiqueteHoraAtendido, tiqueteHoraLlegada);
+                c.getColaCaja().NuevoTicket(t);
+            }
+        }
+    }    
         
 }
