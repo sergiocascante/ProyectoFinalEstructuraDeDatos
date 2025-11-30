@@ -31,16 +31,18 @@ public class BancoABC {
 
             mostrarEstadoInicial(sistema);
 
+            // implementacion de menu || hay que agregar subprocesos para atender tickets, solicitarlos, atender reportes, las cajas y el tema de tipo cambio.
             boolean salir = true;
             while (salir) {
                 String opcion = seleccionarOpcionesPrincipal();
                 if (opcion != null) {
                     switch (opcion) {
                         case "Solicitante Tickets":
-                            menuSolicitante(sistema);
+                            menuSolicitante(sistema); // Implementado sistema de tiquetes, se generan a las cajas que generan una cola cada uno desde el controlador.
                             break;
                         case "Atiende Tickets":
-                            menuAtiendeTickets(sistema);
+                            menuAtiendeTickets(sistema); // Igualmente implementado, se liga a la caja, que se liga a la cola, la caja verifica el estado de ocupacion tambien.
+                            //Importante> Creo que no se salva el status de la caja en atencion cuando salvamos la cola, eso hay que revisarlo.
                             break;
                         case "Atiende Reportes":
                             menuAtiendeReportes(sistema);
@@ -77,6 +79,7 @@ public class BancoABC {
         }
     }
 
+    //Implementado para ver cual es el estado de las cajas y la info basica de ocupacion, creo que ya aqui estamos bien.
     private static void mostrarEstadoInicial(Controlador sistema) {
         Config config = sistema.getConfigInicial();
         StringBuilder sb = new StringBuilder();
@@ -92,6 +95,7 @@ public class BancoABC {
         JOptionPane.showMessageDialog(null, sb.toString(), "Bienvenido", JOptionPane.INFORMATION_MESSAGE);
     }
 
+    //menu desplegable para opcion de tramites -- Aqui hay que modificar la clase para el tema de que acepte guardar en 2 tramites las cosas que se hicieron en el ticket.
     private static String seleccionarOpcionesPrincipal() {
         String[] opciones = {
                 "Solicitante Tickets",
@@ -256,7 +260,7 @@ public class BancoABC {
         }
     }
 
-    private static void menuEstadoCAU(Controlador sistema) {
+    private static void menuEstadoCAU(Controlador sistema) { 
         StringBuilder sb = new StringBuilder("Estado de Cajas\n\n");
         Caja[] cajas = sistema.getCajasAbiertas();
         for (int i = 0; i < cajas.length; i++) {
