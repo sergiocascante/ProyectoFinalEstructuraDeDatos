@@ -9,11 +9,21 @@ public class Nodo {
         this.datoTiquete = datoTiquite;
     }
 
-    public Tiquete getDatoTiquete() { return datoTiquete; }
-    public void setDatoTiquete(Tiquete datoTiquite) { this.datoTiquete = datoTiquite; }
+    public Tiquete getDatoTiquete() { 
+        return datoTiquete; 
+    }
 
-    public Nodo getSiguiente() { return siguiente; }
-    public void setSiguiente(Nodo siguiente) { this.siguiente = siguiente; }
+    public void setDatoTiquete(Tiquete datoTiquite) { 
+        this.datoTiquete = datoTiquite; 
+    }
+
+    public Nodo getSiguiente() { 
+        return siguiente; 
+    }
+
+    public void setSiguiente(Nodo siguiente) { 
+        this.siguiente = siguiente; 
+    }
 
     @Override
     public String toString() {

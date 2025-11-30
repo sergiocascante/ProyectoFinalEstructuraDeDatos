@@ -8,13 +8,27 @@ public class Controlador {
     private Config configInicial;
     private Caja[] cajasAbiertas;
     private GestorArchivosSalvados configGuardada = new GestorArchivosSalvados();
-    private ColasStorage storageColas = new ColasStorage();
-
+    
     public void iniciarSistema() throws IOException {
         this.configInicial = CargarConfig();
         aperturarCajas();
+        cargarColasGuardadas(); // Añadido para generar cargado de colas - Isaac
+    }
 
-        storageColas.cargarColas(cajasAbiertas);
+    //Agregado metodo de cierre de sistema para guardarcolas.
+
+    public void cerrarSistema() throws IOException {
+        configGuardada.guardarColas(cajasAbiertas);
+    }
+
+    //Ahora ocupo enlazar las colas guardas al inicio sistema también
+
+
+    public void cargarColasGuardadas() throws IOException {
+        //voy anadir antes de cargar el if exist que ya cree en el gestor.
+        if (configGuardada.colasCreadas()) {
+            configGuardada.cargarColas(cajasAbiertas); // El metodo ya lo scriptee en el gestor, solo lo llamo
+        }
     }
 
     public Config CargarConfig() throws IOException {
@@ -70,9 +84,9 @@ public class Controlador {
         return menorFila;
     }
 
-    public void guardarEstadoColas() {
-        storageColas.guardarColas(cajasAbiertas);
-    }
+    //Agregado -- El inicio de colas ahora se hace desde el gestor de guardados
+    //Se agrego codigo en este lado para que se peuda gestionar de esa forma.
+
 
     public Config getConfigInicial() {
         return configInicial;

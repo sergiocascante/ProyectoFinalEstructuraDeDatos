@@ -1,0 +1,5 @@
+#Colas guardadas del banco
+#Thu Nov 27 12:25:29 CST 2025
+Caja1=grrgr,45224,20,Dep\u00F3sito,P,2025-11-27T12\:17\:40.061230500,null;
+Caja2=3gregre,35453,423,Dep\u00F3sito,R,2025-11-27T12\:18\:12.066969400,null;
+Caja3=gregr,3452,3445,Transferencia,N,2025-11-27T12\:17\:29.754748600,null;
