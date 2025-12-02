@@ -1,12 +1,18 @@
 package bancoabc;
 
-import javax.swing.*;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JPasswordField;
+import javax.swing.JTextField;
 
 public class Login {
 
     private final Usuario[] usuarios = {
-        new Usuario("admin", "1234", "Administrador"),
-        new Usuario("cajero", "abcd", "Cajero General")
+        new Usuario("Isaac", "1234", "Administrador"),
+        new Usuario("Sergio", "2345", "Administrador"),
+        new Usuario("Adrian", "7274", "Administrador"),
+        new Usuario("Omar", "4567", "Administrador")
     };
 
     public Usuario iniciarSesion() {
