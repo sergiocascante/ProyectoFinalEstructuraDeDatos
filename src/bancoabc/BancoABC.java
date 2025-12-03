@@ -89,8 +89,8 @@ public class BancoABC {
         for (int i = 0; i < cajas.length; i++) {
             Caja c = cajas[i];
             sb.append("Caja - ").append(c.getNumeroCaja())
-              .append(": ").append(tipoCajaNombre(c.getTipoCaja()))
-              .append("\n");
+                    .append(": ").append(tipoCajaNombre(c.getTipoCaja()))
+                    .append("\n");
         }
         JOptionPane.showMessageDialog(null, sb.toString(), "Bienvenido", JOptionPane.INFORMATION_MESSAGE);
     }
@@ -98,13 +98,13 @@ public class BancoABC {
     //menu desplegable para opcion de tramites -- Aqui hay que modificar la clase para el tema de que acepte guardar en 2 tramites las cosas que se hicieron en el ticket.
     private static String seleccionarOpcionesPrincipal() {
         String[] opciones = {
-                "Solicitante Tickets",
-                "Atiende Tickets",
-                "Atiende Reportes",
-                "Estado de CAU",
-                "Reporte",
-                "Tipo de Cambio (CAU)",
-                "Salir"
+            "Solicitante Tickets",
+            "Atiende Tickets",
+            "Atiende Reportes",
+            "Estado de CAU",
+            "Reporte",
+            "Tipo de Cambio (CAU)",
+            "Salir"
         };
         return (String) JOptionPane.showInputDialog(
                 null,
@@ -118,99 +118,135 @@ public class BancoABC {
     }
 
     private static void menuSolicitante(Controlador sistema) {
-    try {
-        String nombre = JOptionPane.showInputDialog(null, "¿Cuál es su nombre?", "Ticket nuevo", JOptionPane.QUESTION_MESSAGE);
-        if (nombre == null || nombre.trim().isEmpty()) {
-            JOptionPane.showMessageDialog(null, "Debe ingresar el nombre, este no puede ser vacío.");
-            return;
-        }
-
-        String id = JOptionPane.showInputDialog(null, "Ingrese su identificación", "Ticket nuevo", JOptionPane.QUESTION_MESSAGE);
-        if (id == null || id.trim().isEmpty()) {
-            JOptionPane.showMessageDialog(null, "La identificación no puede estar vacía.");
-            return;
-        }
-
-        String edadtxt = JOptionPane.showInputDialog(null, "¿Cuál es su edad?", "Ticket nuevo", JOptionPane.QUESTION_MESSAGE);
-        if (edadtxt == null || edadtxt.trim().isEmpty()) {
-            JOptionPane.showMessageDialog(null, "La edad no puede estar vacía.");
-            return;
-        }
-        int edad;
         try {
-            edad = Integer.parseInt(edadtxt); 
-            if (edad <= 15){//Entiendo que la edad no puede ser mayor de 0, pero por lo general el minimo de edad son 16 años
+            String nombre = JOptionPane.showInputDialog(null, "¿Cuál es su nombre?", "Ticket nuevo", JOptionPane.QUESTION_MESSAGE);
+            if (nombre == null || nombre.trim().isEmpty()) {
+                JOptionPane.showMessageDialog(null, "Debe ingresar el nombre, este no puede ser vacío.");
+                return;
+            }
+
+            String id = JOptionPane.showInputDialog(null, "Ingrese su identificación", "Ticket nuevo", JOptionPane.QUESTION_MESSAGE);
+            if (id == null || id.trim().isEmpty()) {
+                JOptionPane.showMessageDialog(null, "La identificación no puede estar vacía.");
+                return;
+            }
+
+            String edadtxt = JOptionPane.showInputDialog(null, "¿Cuál es su edad?", "Ticket nuevo", JOptionPane.QUESTION_MESSAGE);
+            if (edadtxt == null || edadtxt.trim().isEmpty()) {
+                JOptionPane.showMessageDialog(null, "La edad no puede estar vacía.");
+                return;
+            }
+            int edad;
+            try {
+                edad = Integer.parseInt(edadtxt);
+                if (edad <= 15) {//Entiendo que la edad no puede ser mayor de 0, pero por lo general el minimo de edad son 16 años
+                    JOptionPane.showMessageDialog(null, "La edad no es válida.");
+                    return;
+                }
+            } catch (NumberFormatException nfe) {
                 JOptionPane.showMessageDialog(null, "La edad no es válida.");
                 return;
             }
-        } catch (NumberFormatException nfe) {
-            JOptionPane.showMessageDialog(null, "La edad no es válida.");
-            return;
-        }
 
-        String[] opcionesTramites = {"Uno", "Dos o más"};
-        String cantTramites = (String) JOptionPane.showInputDialog(
-                null,
-                "¿Cuántos trámites desea realizar?",
-                "Ticket nuevo",
-                JOptionPane.QUESTION_MESSAGE,
-                null,
-                opcionesTramites,
-                opcionesTramites[0]
-        );
-        if (cantTramites == null) return;
+            String[] opcionesTramites = {"Uno", "Dos o más"};
+            String cantTramites = (String) JOptionPane.showInputDialog(
+                    null,
+                    "¿Cuántos trámites desea realizar?",
+                    "Ticket nuevo",
+                    JOptionPane.QUESTION_MESSAGE,
+                    null,
+                    opcionesTramites,
+                    opcionesTramites[0]
+            );
+            if (cantTramites == null) {
+                return;
+            }
 
-        int discapacidadOpt = JOptionPane.showConfirmDialog(
-                null,
-                "¿Presenta alguna discapacidad?",
-                "Ticket nuevo",
-                JOptionPane.YES_NO_OPTION
-        );
-        boolean discapacidad = (discapacidadOpt == JOptionPane.YES_OPTION);
+            int discapacidadOpt = JOptionPane.showConfirmDialog(
+                    null,
+                    "¿Presenta alguna discapacidad?",
+                    "Ticket nuevo",
+                    JOptionPane.YES_NO_OPTION
+            );
+            boolean discapacidad = (discapacidadOpt == JOptionPane.YES_OPTION);
 
-        char tipoTramite;
-        if (discapacidad) {
-            tipoTramite = 'P'; // Preferencial
-        } else if (cantTramites.equals("Uno")) {
-            tipoTramite = 'R'; // Rápida
-        } else {
-            tipoTramite = 'N'; // Normal
-        }
+            char tipoTramite;
+            if (discapacidad) {
+                tipoTramite = 'P'; // Preferencial
+            } else if (cantTramites.equals("Uno")) {
+                tipoTramite = 'R'; // Rápida
+            } else {
+                tipoTramite = 'N'; // Normal
+            }
 
-        String[] tiposTramite = {
+            String[] tiposTramite = {
                 "Depósito", "Retiro", "Consulta de Saldo", "Transferencia",
                 "Pago de Servicios", "Apertura de Cuenta", "Cambio de Divisas", "Otro"
-        };
-        String tramite = (String) JOptionPane.showInputDialog(
-                null,
-                "Seleccione un tipo de trámite",
-                "Sistema de Gestión",
-                JOptionPane.QUESTION_MESSAGE,
-                null,
-                tiposTramite,
-                tiposTramite[0]
-        );
-        if (tramite == null) return;
+            };
 
-        Tiquete nuevoTiquete = new Tiquete(nombre, id, edad, tramite, tipoTramite, false, null, null);
-        sistema.EnlazarTiqueteCaja(nuevoTiquete);
+            String tramite = "";
 
-        Caja cajaDestino = cajaAsignada(nuevoTiquete, sistema.getCajasAbiertas());
-        if (cajaDestino != null) {
-            int enFila = cajaDestino.getColaCaja().CantidadEnFila();
-            String msg = "Caja asignada: Caja " + cajaDestino.getNumeroCaja() + " (" + tipoCajaNombre(cajaDestino.getTipoCaja()) + ")\n" +
-                    "Personas delante de usted: " + (enFila - 1);
-            if (!cajaDestino.IsCajaOcupada() && enFila == 1) {
-                msg += "\nYa es su turno. Por favor diríjase a la caja.";
+            if (cantTramites.equals("Uno")) {
+                tramite = (String) JOptionPane.showInputDialog(
+                        null, "Seleccione un tipo de trámite", "Sistema de Gestión",
+                        JOptionPane.QUESTION_MESSAGE, null, tiposTramite, tiposTramite[0]
+                );
+                if (tramite == null) {
+                    return;
+                }
+            } else {
+                boolean continuarAgregando = true;
+                while (continuarAgregando) {
+                    String seleccion = (String) JOptionPane.showInputDialog(
+                            null,
+                            "Seleccione un trámite para agregar:\n(Lleva acumulado: " + tramite + ")",
+                            "Selección Múltiple",
+                            JOptionPane.QUESTION_MESSAGE, null, tiposTramite, tiposTramite[0]
+                    );
+
+                    if (seleccion == null) {
+                        return;
+                    }
+
+                    if (tramite.equals("")) {
+                        tramite = seleccion;
+                    } else {
+                        tramite = tramite + " - " + seleccion;
+                    }
+
+                    int respuesta = JOptionPane.showConfirmDialog(null,
+                            "Trámites actuales: " + tramite + "\n¿Desea agregar otro trámite?",
+                            "Confirmar", JOptionPane.YES_NO_OPTION);
+
+                    if (respuesta != JOptionPane.YES_OPTION) {
+                        continuarAgregando = false;
+                    }
+                }
             }
-            JOptionPane.showMessageDialog(null, msg);
-        } else {
-            JOptionPane.showMessageDialog(null, "No hay caja disponible para el tipo seleccionado.");
+
+            Tiquete nuevoTiquete = new Tiquete(nombre, id, edad, tramite, tipoTramite, false, null, null);
+            sistema.EnlazarTiqueteCaja(nuevoTiquete);
+
+            Caja cajaDestino = cajaAsignada(nuevoTiquete, sistema.getCajasAbiertas());
+            if (cajaDestino != null) {
+                int enFila = cajaDestino.getColaCaja().CantidadEnFila();
+
+                String msg = "Tiquete generado exitosamente.\n"
+                        + "Trámites solicitados: " + tramite + "\n"
+                        + "Caja asignada: Caja " + cajaDestino.getNumeroCaja() + " (" + tipoCajaNombre(cajaDestino.getTipoCaja()) + ")\n"
+                        + "Personas delante de usted: " + (enFila - 1);
+
+                if (!cajaDestino.IsCajaOcupada() && enFila == 1) {
+                    msg += "\nYa es su turno. Por favor diríjase a la caja.";
+                }
+                JOptionPane.showMessageDialog(null, msg);
+            } else {
+                JOptionPane.showMessageDialog(null, "No hay caja disponible para el tipo seleccionado.");
+            }
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null, "Se ha dado un error al generar el ticket.");
         }
-    } catch (Exception e) {
-        JOptionPane.showMessageDialog(null, "Se ha dado un error al generar el ticket.");
     }
-}
 
     private static void menuAtiendeTickets(Controlador sistema) {
         try {
@@ -266,14 +302,19 @@ public class BancoABC {
         for (int i = 0; i < cajas.length; i++) {
             Caja c = cajas[i];
             sb.append("Caja ").append(c.getNumeroCaja()).append(" - ").append(tipoCajaNombre(c.getTipoCaja()))
-              .append("\nEstado: ").append(c.IsCajaOcupada() ? "Ocupada" : "Libre")
-              .append("\nEn cola: ").append(c.getColaCaja().CantidadEnFila()).append("\n\n");
+                    .append("\nEstado: ").append(c.IsCajaOcupada() ? "Ocupada" : "Libre")
+                    .append("\nEn cola: ").append(c.getColaCaja().CantidadEnFila()).append("\n\n");
         }
         JOptionPane.showMessageDialog(null, sb.toString(), "Estado de Cajas", JOptionPane.INFORMATION_MESSAGE);
     }
 
-    private static void menuReportes() { reporteos.mostrarReportes(); }
-    private static void menuTipoCambio() { tipoCambioSrv.mostrarTipoCambio(); }
+    private static void menuReportes() {
+        reporteos.mostrarReportes();
+    }
+
+    private static void menuTipoCambio() {
+        tipoCambioSrv.mostrarTipoCambio();
+    }
 
     private static char seleccionarTipoTicket() {
         String[] tipos = {"Preferencial (P)", "Rápida (R) - 1 trámite", "Normal (N) - 2+ trámites"};
@@ -281,14 +322,22 @@ public class BancoABC {
                 null, "Seleccione el tipo de ticket", "Tipo de Ticket",
                 JOptionPane.QUESTION_MESSAGE, null, tipos, tipos[0]
         );
-        if (sel == null) return 0;
-        if (sel.startsWith("Preferencial")) return 'P';
-        if (sel.startsWith("Rápida")) return 'R';
+        if (sel == null) {
+            return 0;
+        }
+        if (sel.startsWith("Preferencial")) {
+            return 'P';
+        }
+        if (sel.startsWith("Rápida")) {
+            return 'R';
+        }
         return 'N';
     }
 
     private static Caja cajaAsignada(Tiquete t, Caja[] cajas) {
-        if (cajas == null) return null;
+        if (cajas == null) {
+            return null;
+        }
         char tipo = Character.toUpperCase(t.getTipo());
         Caja menor = null;
         int min = Integer.MAX_VALUE;
@@ -307,9 +356,15 @@ public class BancoABC {
 
     private static String tipoCajaNombre(char t) {
         char u = Character.toUpperCase(t);
-        if (u == 'P') return "Preferencial";
-        if (u == 'R') return "Rapida";
-        if (u == 'N') return "Normal";
+        if (u == 'P') {
+            return "Preferencial";
+        }
+        if (u == 'R') {
+            return "Rapida";
+        }
+        if (u == 'N') {
+            return "Normal";
+        }
         return "No Valido";
     }
 
