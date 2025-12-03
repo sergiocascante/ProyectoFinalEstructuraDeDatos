@@ -59,8 +59,4 @@ public class TipoCambioService {
         }
         return 0.00;
     }
-
-    public static void main(String[] args) {
-        new TipoCambioService().mostrarTipoCambio();
-    }
 }
