@@ -64,11 +64,13 @@ public class Caja {
     public Tiquete atenderCaja() {
         Tiquete TiqueteEnCaja = colaCaja.DesencolarTicket();
         if (TiqueteEnCaja != null) {
-            TiqueteEnCaja.setHoraAtendido(java.time.LocalDateTime.now());
+            //Isaac - Adicional para llamar el nuevo metodo de finalizar espera.
+            TiqueteEnCaja.finalizarEspera();
             TiqueteEnCaja.setStatus(true);
 
-            ReporteService reportes = new ReporteService();
-            reportes.guardarAtencion(this.getNumeroCaja(), TiqueteEnCaja);
+            //Actualizada la metodologia de reportes, borre la antigua
+             GestorArchivosSalvados gestor = new GestorArchivosSalvados();
+             gestor.guardarReportes(this.getNumeroCaja(), this.getTipoCaja(), TiqueteEnCaja);
 
             if (colaCaja.CantidadEnFila() == 0) {
                 SetCajaOcupada(false);
@@ -80,4 +82,5 @@ public class Caja {
         }
         return TiqueteEnCaja;
     }
+
 }

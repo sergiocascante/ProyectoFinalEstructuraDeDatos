@@ -4,7 +4,7 @@ import javax.swing.JOptionPane;
 
 public class BancoABC {
 
-    private static ReporteService reporteos = new ReporteService();
+    private static ReporteEstadisticas reporteEstadisticas = new ReporteEstadisticas();
     private static TipoCambioService tipoCambioSrv = new TipoCambioService();
 
     public static void main(String[] args) {
@@ -44,20 +44,17 @@ public class BancoABC {
                             menuAtiendeTickets(sistema); // Igualmente implementado, se liga a la caja, que se liga a la cola, la caja verifica el estado de ocupacion tambien.
                             //Importante> Creo que no se salva el status de la caja en atencion cuando salvamos la cola, eso hay que revisarlo.
                             break;
-                        case "Atiende Reportes":
-                            menuAtiendeReportes(sistema);
-                            break;
                         case "Estado de CAU":
-                            menuEstadoCAU(sistema);
+                            menuEstadoCAU(sistema); // Este ya está finalizado completamente.
                             break;
                         case "Reporte":
-                            menuReportes();
+                            menuReportes(); // Actualizado - usa reporteEstadisticas con guardado centralizado.
                             break;
-                        case "Tipo de Cambio (CAU)":
-                            menuTipoCambio();
+                        case "Tipo de Cambio (CAU)": 
+                            menuTipoCambio();  //este esta perfecto.
                             break;
                         case "Salir":
-                            guardarEstadoActual(sistema);
+                            guardarEstadoActual(sistema); //guardado automático implementado.
                             salir = false;
                             break;
                         default:
@@ -100,7 +97,6 @@ public class BancoABC {
         String[] opciones = {
             "Solicitante Tickets",
             "Atiende Tickets",
-            "Atiende Reportes",
             "Estado de CAU",
             "Reporte",
             "Tipo de Cambio (CAU)",
@@ -224,7 +220,7 @@ public class BancoABC {
                 }
             }
 
-            Tiquete nuevoTiquete = new Tiquete(nombre, id, edad, tramite, tipoTramite, false, null, null);
+            Tiquete nuevoTiquete = new Tiquete(nombre, id, edad, tramite, tipoTramite);
             sistema.EnlazarTiqueteCaja(nuevoTiquete);
 
             Caja cajaDestino = cajaAsignada(nuevoTiquete, sistema.getCajasAbiertas());
@@ -272,12 +268,15 @@ public class BancoABC {
                 if (c.getNumeroCaja() == numCajaSel) {
                     Tiquete atendido = c.atenderCaja();
                     if (atendido != null) {
-
-                        reporteos.guardarAtencion(c.getNumeroCaja(), atendido);
-
                         StringBuilder msg = new StringBuilder();
-                        msg.append("Se ha atendido el ticket de: ").append(atendido.getNombre());
+                        msg.append("Ticket atendido: ").append(atendido.getNombre()).append("\n");
+                        msg.append("Tiempo de espera: ").append(atendido.getTiempoEspera()).append(" segundos");
                         JOptionPane.showMessageDialog(null, msg.toString());
+                        
+                        int opt = JOptionPane.showConfirmDialog(null, "¿Desea ver las estadísticas ahora?", "Reportes", JOptionPane.YES_NO_OPTION);
+                        if (opt == JOptionPane.YES_OPTION) {
+                            reporteEstadisticas.mostrarEstadisticas();
+                        }
                     } else {
                         JOptionPane.showMessageDialog(null, "No hay tickets en la caja seleccionada.");
                     }
@@ -288,14 +287,7 @@ public class BancoABC {
         }
     }
 
-    private static void menuAtiendeReportes(Controlador sistema) {
-        menuAtiendeTickets(sistema);
-        int opt = JOptionPane.showConfirmDialog(null, "¿Desea ver el resumen de reportes ahora?", "Reportes", JOptionPane.YES_NO_OPTION);
-        if (opt == JOptionPane.YES_OPTION) {
-            reporteos.mostrarReportes();
-        }
-    }
-
+    //Estado de cajas del sistema, este si se visualiza bastante bien.
     private static void menuEstadoCAU(Controlador sistema) { 
         StringBuilder sb = new StringBuilder("Estado de Cajas\n\n");
         Caja[] cajas = sistema.getCajasAbiertas();
@@ -309,31 +301,14 @@ public class BancoABC {
     }
 
     private static void menuReportes() {
-        reporteos.mostrarReportes();
+        reporteEstadisticas.mostrarEstadisticas();
     }
 
     private static void menuTipoCambio() {
         tipoCambioSrv.mostrarTipoCambio();
     }
 
-    private static char seleccionarTipoTicket() {
-        String[] tipos = {"Preferencial (P)", "Rápida (R) - 1 trámite", "Normal (N) - 2+ trámites"};
-        String sel = (String) JOptionPane.showInputDialog(
-                null, "Seleccione el tipo de ticket", "Tipo de Ticket",
-                JOptionPane.QUESTION_MESSAGE, null, tipos, tipos[0]
-        );
-        if (sel == null) {
-            return 0;
-        }
-        if (sel.startsWith("Preferencial")) {
-            return 'P';
-        }
-        if (sel.startsWith("Rápida")) {
-            return 'R';
-        }
-        return 'N';
-    }
-
+    //Implementada - Se busca la caja de menor cola y se le asigna el ticket, solo aplica realmente para las cajas normales por que las R y P solo tienen 1.
     private static Caja cajaAsignada(Tiquete t, Caja[] cajas) {
         if (cajas == null) {
             return null;
@@ -354,6 +329,7 @@ public class BancoABC {
         return menor;
     }
 
+    //Mini funcion para buscar la clase de la caja, en base al codigo generado.
     private static String tipoCajaNombre(char t) {
         char u = Character.toUpperCase(t);
         if (u == 'P') {
@@ -370,9 +346,8 @@ public class BancoABC {
 
     private static void guardarEstadoActual(Controlador sistema) {
         try {
-            //Falta implementar sistema de guardado de colas desde el controlador.
+            //Sistema de guardado de colas implementado desde el controlador - Isaac
             sistema.cerrarSistema();
-            //implementado. - Isaac
         } catch (Exception e) {
         }
     }

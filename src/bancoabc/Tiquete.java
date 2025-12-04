@@ -1,6 +1,8 @@
 package bancoabc;
 
 import java.time.LocalDateTime;
+import java.time.Duration;
+import java.time.format.DateTimeFormatter;
 
 public class Tiquete {
 
@@ -12,16 +14,58 @@ public class Tiquete {
     private boolean status; // true si fue atendido
     private LocalDateTime horaLlegada;
     private LocalDateTime horaAtendido;
+    private long tiempoEspera; // añadido adicional - la idea sería calcular el tiempo promedio para las estadísticas de tiquetes luego.
 
-    public Tiquete(String nombre, String id, int edad, String tramite, char tipo, boolean status, LocalDateTime horaAtendido, LocalDateTime horaLlegada) {
+    //voy a generar un static por que aplica para todos por igual, con el datetimeformatter
+    //este es un a;adido para hacer que se vea mas presentable el reporte de llegada y atencion
+
+    private static final DateTimeFormatter formateado = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
+
+    public Tiquete(String nombre, String id, int edad, String tramite, char tipo) {
         this.nombre = nombre;
         this.id = id;
         this.edad = edad;
         this.tramite = tramite;
         this.tipo = tipo;
-        this.status = status;
-        this.horaLlegada = (horaLlegada == null? LocalDateTime.now(): horaLlegada);
-        this.horaAtendido = horaAtendido;
+        this.status = false;
+        this.horaLlegada = LocalDateTime.now();
+        this.horaAtendido = null;
+        this.tiempoEspera = 0;
+    }
+
+
+    // Agregado adicional - para estad´siticas, añadido metodología para poder agarrar la duración en segundos y reportarla
+    //también hay que agregar metodos para leer como fecha natural la hora de llegada y atención
+    //y guardar un ajuste para el tiempo de espera, también tiene que guardarse un registro
+    //de tickets atendidos.
+
+    public void finalizarEspera() {
+        this.horaAtendido = LocalDateTime.now();
+        this.tiempoEspera = getTiempoEspera();
+        this.status = true;
+    }
+
+    public long getTiempoEspera(){
+        if (horaLlegada != null && horaAtendido != null){
+            return Duration.between(horaLlegada, horaAtendido).getSeconds();
+        }
+        return 0;
+    }
+
+    //voy con formatos para jalar las horas y que sean visibles en un mejor formato para el usuario final
+
+    public String strHoraLlegada(){
+        if (horaLlegada == null){
+            return "No disponible";
+        }
+        return horaLlegada.format(formateado);
+    }
+
+    public String strHoraAtendido(){
+        if (horaAtendido == null){
+            return "No disponible";
+        }
+        return horaAtendido.format(formateado);
     }
 
     public String getNombre() {
@@ -80,12 +124,12 @@ public class Tiquete {
         this.horaLlegada = horaLlegada;
     }
 
-    public LocalDateTime getHoraAtendido() {
-        return horaAtendido;
-    }
-
     public void setHoraAtendido(LocalDateTime horaAtendido) {
         this.horaAtendido = horaAtendido;
+    }
+
+    public LocalDateTime getHoraAtendido() {
+        return horaAtendido;
     }
 
     @Override
