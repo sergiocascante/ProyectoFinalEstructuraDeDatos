@@ -1,5 +1,5 @@
 #Colas guardadas del banco
-#Thu Dec 04 14:45:13 CST 2025
+#Mon Dec 08 12:59:35 CST 2025
 Caja1=
 Caja2=3gregre,35453,423,Dep\u00F3sito,R,04/12/2025 14\:16\:26;
 Caja3=gregr,3452,3445,Transferencia,N,04/12/2025 14\:16\:26;

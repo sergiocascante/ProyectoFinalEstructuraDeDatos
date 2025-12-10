@@ -36,6 +36,7 @@ public class ReporteEstadisticas {
 
         for (int i = 0; i < atenciones.length; i++) {
             int numCaja = Integer.parseInt(atenciones[i][0]);
+
             long tiempo = Long.parseLong(atenciones[i][9]);
 
             stats[numCaja].agregarCliente(tiempo);
@@ -49,6 +50,8 @@ public class ReporteEstadisticas {
         for (int i = 0; i < stats.length; i++) {
             if (stats[i].getClientesAtendidos() > maxClientes) {
                 maxClientes = stats[i].getClientesAtendidos();
+
+
                 cajaMasClientes = i;
             }
         }
@@ -56,8 +59,10 @@ public class ReporteEstadisticas {
         int cajaMejorPromedio = -1;
         double mejorPromedio = Double.MAX_VALUE;
         for (int i = 0; i < stats.length; i++) {
+
             if (stats[i].getClientesAtendidos() > 0 && stats[i].getTiempoPromedio() < mejorPromedio) {
                 mejorPromedio = stats[i].getTiempoPromedio();
+
                 cajaMejorPromedio = i;
             }
         }
@@ -71,16 +76,19 @@ public class ReporteEstadisticas {
         if (cajaMasClientes >= 0) {
             sb.append("Caja ").append(cajaMasClientes).append(" (").append(maxClientes).append(" clientes)\n\n");
         } else {
+
             sb.append("Sin datos\n\n");
         }
 
         sb.append("2. Total clientes atendidos: ").append(totalClientes).append("\n\n");
 
         sb.append("3. Mejor tiempo promedio: ");
+
         if (cajaMejorPromedio >= 0) {
             sb.append("Caja ").append(cajaMejorPromedio).append(" (").append(formatoTiempo(mejorPromedio)).append(")\n\n");
         } else {
             sb.append("Sin datos\n\n");
+
         }
 
         sb.append("4. Promedio general: ").append(formatoTiempo(promedioGeneral)).append("\n\n");
@@ -88,6 +96,7 @@ public class ReporteEstadisticas {
         sb.append("Detalle:\n");
         for (int i = 0; i < stats.length; i++) {
             if (stats[i].getClientesAtendidos() > 0) {
+                
                 sb.append("Caja ").append(i).append(": ")
                   .append(stats[i].getClientesAtendidos()).append(" clientes - ")
                   .append(formatoTiempo(stats[i].getTiempoPromedio())).append("\n");
@@ -102,6 +111,8 @@ public class ReporteEstadisticas {
             return String.format("%.2f seg", seg);
         } else if (seg < 3600) {
             return String.format("%.2f min", seg / 60);
+
+            
         } else {
             return String.format("%.2f hrs", seg / 3600);
         }

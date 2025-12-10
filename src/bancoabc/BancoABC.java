@@ -246,6 +246,9 @@ public class BancoABC {
 
     private static void menuAtiendeTickets(Controlador sistema) {
         try {
+
+            //La idea seria que aparezca un menu de scroll como el que usamos en el menu general entonces voy a cargar
+            //la variable con todas las cajas abiertas y luego que el usuario seleccione cual quiere atender.
             Caja[] cajasAtender = sistema.getCajasAbiertas();
             String[] cajasopciones = new String[cajasAtender.length];
             for (int i = 0; i < cajasAtender.length; i++) {
@@ -262,18 +265,28 @@ public class BancoABC {
                 return;
             }
 
+            //Actualizada - Ahora una vez que se atiende el ticket, de una te genera la opcion de poder
+            //ver las estadisticas del sistema, no como antes que se generaban solamente con una segunda funcion 
+            //de asistencia.
+
             int numCajaSel = Integer.parseInt(seleccionCaja.split(" ")[1]);
             for (int i = 0; i < cajasAtender.length; i++) {
                 Caja c = cajasAtender[i];
                 if (c.getNumeroCaja() == numCajaSel) {
                     Tiquete atendido = c.atenderCaja();
                     if (atendido != null) {
-                        StringBuilder msg = new StringBuilder();
+
+                        StringBuilder msg = new StringBuilder(); //Es mas facil manipular esto utilziando stringbuilder
+
+
                         msg.append("Ticket atendido: ").append(atendido.getNombre()).append("\n");
-                        msg.append("Tiempo de espera: ").append(atendido.getTiempoEspera()).append(" segundos");
+                        msg.append("Tiempo de espera: ").append(atendido.getTiempoEspera()).append(" segundos"); //Esta estadistica no la estamos guardando, solo se a;adio para darle mas info al usuario.
                         JOptionPane.showMessageDialog(null, msg.toString());
                         
                         int opt = JOptionPane.showConfirmDialog(null, "¿Desea ver las estadísticas ahora?", "Reportes", JOptionPane.YES_NO_OPTION);
+
+                        //Ahora si, una vez que se realiza la seleccio de si se quiere ver el reporte entonces
+                        //se despliega o no la info.
                         if (opt == JOptionPane.YES_OPTION) {
                             reporteEstadisticas.mostrarEstadisticas();
                         }
@@ -283,7 +296,8 @@ public class BancoABC {
                 }
             }
         } catch (Exception e) {
-            JOptionPane.showMessageDialog(null, "Se ha dado un error al atender el ticket.");
+
+            JOptionPane.showMessageDialog(null, "Error al atender el ticket.");
         }
     }
 
