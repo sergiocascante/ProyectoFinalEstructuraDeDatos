@@ -19,7 +19,7 @@ public class BancoABC {
             Controlador sistema = new Controlador();
             sistema.iniciarSistema();
 
-            // Agregar shutdown hook para guardar siempre al cerrar -- Esto lo busque por ni idea que existia, se usa para cerrar seguro.
+            // Agregue esto para la salida segura por si lo cierran por fuera de la opcion "salir" que igual guarde la caja
             
             Runtime.getRuntime().addShutdownHook(new Thread(() -> {
                 try {
@@ -115,6 +115,8 @@ public class BancoABC {
 
     private static void menuSolicitante(Controlador sistema) {
         try {
+            boolean preferencialEdad = false;
+
             String nombre = JOptionPane.showInputDialog(null, "¿Cuál es su nombre?", "Ticket nuevo", JOptionPane.QUESTION_MESSAGE);
             if (nombre == null || nombre.trim().isEmpty()) {
                 JOptionPane.showMessageDialog(null, "Debe ingresar el nombre, este no puede ser vacío.");
@@ -138,6 +140,8 @@ public class BancoABC {
                 if (edad <= 15) {//Entiendo que la edad no puede ser mayor de 0, pero por lo general el minimo de edad son 16 años
                     JOptionPane.showMessageDialog(null, "La edad no es válida.");
                     return;
+                } else if (edad >= 65) {
+                    preferencialEdad = true;
                 }
             } catch (NumberFormatException nfe) {
                 JOptionPane.showMessageDialog(null, "La edad no es válida.");
@@ -167,7 +171,7 @@ public class BancoABC {
             boolean discapacidad = (discapacidadOpt == JOptionPane.YES_OPTION);
 
             char tipoTramite;
-            if (discapacidad) {
+            if (discapacidad || preferencialEdad) {
                 tipoTramite = 'P'; // Preferencial
             } else if (cantTramites.equals("Uno")) {
                 tipoTramite = 'R'; // Rápida

@@ -1,5 +1,5 @@
 #Configuracion base del banco
-#Sat Nov 01 09:54:32 CST 2025
-Banco=Pepito
+#Wed Dec 10 17:51:41 CST 2025
+Banco=BancoABC
 NumeroCajas=3
 TiposCajas=PRN
