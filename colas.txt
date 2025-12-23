@@ -1,5 +1,5 @@
 #Colas guardadas del banco
-#Wed Dec 10 18:01:22 CST 2025
-Caja1=Erna,5462,70,Dep\u00F3sito,P,10/12/2025 17\:55\:30;Mistic,65,65,Dep\u00F3sito,P,10/12/2025 18\:01\:18;
+#Mon Dec 22 21:25:47 CST 2025
+Caja1=
 Caja2=Isaac,59925165,60,Dep\u00F3sito,R,10/12/2025 17\:52\:07;Maria,618914,80,Dep\u00F3sito,R,10/12/2025 17\:55\:10;
 Caja3=gregr,3452,3445,Transferencia,N,04/12/2025 14\:16\:26;Ignacio,949149,40,Retiro - Dep\u00F3sito - Pago de Servicios - Pago de Servicios,N,10/12/2025 17\:52\:38;

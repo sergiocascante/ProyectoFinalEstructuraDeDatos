@@ -44,13 +44,13 @@ public class BancoABC {
                             menuAtiendeTickets(sistema); // Igualmente implementado, se liga a la caja, que se liga a la cola, la caja verifica el estado de ocupacion tambien.
                             //Importante> Creo que no se salva el status de la caja en atencion cuando salvamos la cola, eso hay que revisarlo.
                             break;
-                        case "Estado de CAU":
+                        case "Estado de Cajas":
                             menuEstadoCAU(sistema); // Este ya está finalizado completamente.
                             break;
                         case "Reporte":
                             menuReportes(); // Actualizado - usa reporteEstadisticas con guardado centralizado.
                             break;
-                        case "Tipo de Cambio (CAU)": 
+                        case "Tipo de Cambio": 
                             menuTipoCambio();  //este esta perfecto.
                             break;
                         case "Salir":
@@ -97,9 +97,9 @@ public class BancoABC {
         String[] opciones = {
             "Solicitante Tickets",
             "Atiende Tickets",
-            "Estado de CAU",
+            "Estado de Cajas",
             "Reporte",
-            "Tipo de Cambio (CAU)",
+            "Tipo de Cambio",
             "Salir"
         };
         return (String) JOptionPane.showInputDialog(
